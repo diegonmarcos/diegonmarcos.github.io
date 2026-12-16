@@ -1,26 +1,15 @@
 {
-  "_warning": "GENERATED — DO NOT EDIT. Derived by 1_cloud-configs/src/derive/derive-mcp-json.ts (writeProjectMcp) from the same inputs as dist/mcp.json.",
+  "_warning": "GENERATED — DO NOT EDIT. deploy-dotfiles.sh from _git-repos-master/0_claude-sot/mcp-policy.json .router (#2110).",
   "_schema": "mcp-servers/v1",
-  "_doc": "Owner decision 31: mesh first (no auth), else public https://c3-pvt.diegonmarcos.com/<container>/mcp with Authorization: Bearer $FLEET_BEARER (fallback $AUTHELIA_BEARER_TOKEN). No OAuth/DCR. Set FLEET_BEARER in the Claude Code cloud environment secrets / your shell. Bridge: .claude/mcp-connect.mjs.",
+  "_doc": "Router only: agents load the fleet MCP router and search it (search_tools -> describe_tool -> call_tool). Every fleet server is behind it; its old names work as aliases. Bearer from AUTHELIA_BEARER_TOKEN / mcp-auth-headers.sh, never committed.",
   "mcpServers": {
-    "cloud-infra-mcp": {
+    "cloudy-all-mcp": {
       "type": "http",
-      "url": "https://c3-pvt.diegonmarcos.com/cloud-infra-mcp/mcp",
+      "url": "https://c3-pvt.diegonmarcos.com/cloudy-all-mcp/mcp",
       "headers": {
         "Authorization": "Bearer ${AUTHELIA_BEARER_TOKEN:-}"
       },
       "headersHelper": "sh \"${CLAUDE_PROJECT_DIR:-.}/.claude/mcp-auth-headers.sh\""
-    },
-    "cloud-superapp-mcp": {
-      "type": "stdio",
-      "command": "node",
-      "args": [
-        "${CLAUDE_PROJECT_DIR:-.}/.claude/mcp-connect.mjs",
-        "--mesh",
-        "https://c3-cloud-superapp-mcp.mesh.diegonmarcos.com/mcp",
-        "--public",
-        "https://c3-pvt.diegonmarcos.com/cloud-superapp-mcp/mcp"
-      ]
     }
   }
 }

@@ -25,7 +25,7 @@
     border-radius: var(--fleet-top2-strip-radius); background: var(--f-tab-strip); border: 1px solid var(--f-island-border); }
   .tab { display: flex; align-items: center; justify-content: center; flex: none; min-width: var(--fleet-top2-tab-min-width); height: var(--fleet-top2-tab-height);
     padding: 0 var(--fleet-top2-idle-pad-h); border-radius: var(--fleet-top2-tab-radius); color: var(--f-ink-dim); text-decoration: none; box-sizing: border-box; transition: height 200ms; }
-  .tab.on { background: var(--f-tab-selected); color: var(--f-on-tab-selected); padding: 0 var(--fleet-top2-selected-pad-h); }
+  .tab.on { background: var(--f-chip); color: var(--f-ink); padding: 0 var(--fleet-top2-selected-pad-h); }
   .compact .tab { height: var(--fleet-top2-compact-tab-height); }
   .lbl { padding-left: 6px; font: 500 var(--fleet-top2-label) / normal var(--type-family-sans); white-space: nowrap; }
   .on .lbl { font-weight: 700; }

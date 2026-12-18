@@ -8,6 +8,7 @@ import { join } from 'node:path';
 const root = join(__dirname, '..');
 const shell = readFileSync(join(root, 'packages/cloudy-ui/src/shell/SuperAppShell.svelte'), 'utf8');
 const nav = JSON.parse(readFileSync(join(root, 'packages/cloudy-ui/nav/nav.json'), 'utf8')) as { superapp: { sections: { id: string; pages?: Record<string, unknown>[] }[] }; apps: { id: string; wasm: string | null }[] };
+const overlay = JSON.parse(readFileSync(join(root, 'packages/cloudy-ui/nav/nav-overlay.json'), 'utf8')) as { web_builds: unknown };
 const embedHidesTabs = (css: string) => /:global\(html\.embed\)\s+\.shell\s+:global\(\.page-tabs-bar\)\s*\{\s*display:\s*none\s*!important/.test(css);
 
 describe('embed layout', () => {
@@ -25,10 +26,31 @@ describe('embed layout', () => {
       if (path) { expect(p.webapps_base).toBe('https://diegonmarcos.github.io/cloud-webapps'); expect(p.webapps_path).toBe(path); }
     }
   });
-  it('Cloud > WebApps lists exactly the apps that have a Kotlin/Wasm build', () => {
-    expect(nav.apps.filter((a) => a.wasm).length).toBe(17);
+  it('Cloud > WebApps is the WHOLE Cloud > Apps page plus the Kotlin/Wasm pages group, never narrowed (field parity against be29f1cab^)', () => {
     const src = readFileSync(join(root, 'sites/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
     expect(src).toContain("page.id === 'webapps') return { groups: webappsGroups(base) }");
     expect(src).toContain('${WASM_BASE}/${w}/');
+    expect(src).toContain("title: 'Kotlin/Wasm pages'");
+    // the narrowing be29f1cab introduced: groups rebuilt from the wasm map only, Actions skipped
+    expect(src).not.toContain("if (g.title === 'Actions') continue;");
+    expect(src).toContain('cloudGroups(base).forEach');
+    // owner decision 2026-12-18: an app with no Wasm build is grey and inert, never hidden
+    expect(src).toContain('href: null, external: false, grey: true');
+    expect(src).not.toMatch(/if \(!w[^)]*\) continue/);
+    const base = JSON.parse(readFileSync(join(root, 'scripts/fixtures/webapps-parity-be29f1ca.json'), 'utf8')) as { groups: { title: string; tiles: string[] }[]; actions: string[]; retired: Record<string, string> };
+    const cloud = nav.superapp.sections.find((x) => x.id === 'cloud') as unknown as { tile_groups: { title: string; tiles: { label: string }[] }[] };
+    const now = new Map(cloud.tile_groups.map((g) => [g.title, g.tiles.map((t) => t.label)]));
+    for (const g of base.groups) for (const t of g.tiles) {
+      if (t in base.retired) { expect(Object.keys(base.retired[t]).length, `${t} retired reason`).toBeGreaterThan(0); continue; }
+      expect(now.get(g.title) ?? [], `${g.title} > ${t} (on the page at be29f1cab^)`).toContain(t);
+    }
+  });
+  it('the tile set of the Kotlin/Wasm pages group is the PUBLISHED builds (nav-overlay.json web_builds): Calc and C3 in, retired Cloud Account out, a real icon each', () => {
+    const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };
+    const slugs = new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id).concat(wb.published_extra));
+    expect(slugs.size).toBe(18);   // 16 nav.json wasm builds (Cloud Account left nav.json with its retirement) + Calc + C3
+    expect(slugs.has('cloud-account')).toBe(false);
+    for (const id of ['cloud-calc', 'cloud-c3', 'cloud-camera', 'cloud-dialer', 'cloud-nav']) expect(slugs.has(id), id).toBe(true);
+    for (const id of slugs) expect((nav.apps.find((a) => a.id === id) as unknown as { icon?: string })?.icon, `${id} has a real icon`).toBeTruthy();
   });
 });

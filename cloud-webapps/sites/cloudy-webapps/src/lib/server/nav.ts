@@ -87,28 +87,39 @@ export function cloudGroups(base: string): TileGroup[] {
   return groups;
 }
 
-/** Cloud > WebApps (#2148): the Cloud > Apps groups narrowed to the apps that have a Kotlin/Wasm build (nav.json apps[].wasm), the first Apps tile of
- *  each app (same label and icon), a tap opens that app's web build. No Actions row, no search, no empty group. */
+/** The Kotlin/Wasm builds PUBLISHED on Pages, app id -> slug (nav-overlay.json web_builds): every nav.json apps[].wasm minus the retired apps with no
+ *  published page (Cloud Account), plus the builds still live whose build.json web kind is retired (Cloud Calc, Cloud C3). */
+export const webBuilds = (): Map<string, string> => {
+  const wb = (overlay as unknown as { web_builds: { published_extra: string[]; retired: string[] } }).web_builds;
+  const out = new Map(APPS.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => [a.id, a.wasm as string]));
+  for (const id of wb.published_extra) if (APPS.some((a) => a.id === id) && !out.has(id)) out.set(id, id);
+  return out;
+};
+export const retiredApps = (): string[] => (overlay as unknown as { web_builds: { retired: string[] } }).web_builds.retired;
+
+/** Cloud > WebApps (#2148): the WHOLE Cloud > Apps page (every group, tile, icon and the Actions row, as before be29f1ca; nothing narrowed) with each
+ *  app's web version behind its tile: a tile of an app with a published Kotlin/Wasm build opens that build, every other APP tile is GREY and inert
+ *  (href null, same label and icon); tiles that are not an app (page and section targets, the Actions row) keep their site page. Only retired apps (nav-overlay.json web_builds.retired: Cloud Account, #2159) leave. Followed by the Kotlin/Wasm pages group:
+ *  every published build, one tile each, in the order of nav.json. */
 export function webappsGroups(base: string): TileGroup[] {
-  const wasm = new Map(APPS.filter((a) => a.wasm).map((a) => [a.id, a.wasm as string]));
-  const seen = new Set<string>();
+  const wasm = webBuilds();
+  const retired = new Set(retiredApps());
+  const srcGroups = sectionById.get('cloud')?.tile_groups ?? [];
   const groups: TileGroup[] = [];
-  for (const g of cloudGroups(base)) {
-    if (g.title === 'Actions') continue;
-    const src = (sectionById.get('cloud')?.tile_groups ?? []).find((x) => x.title === g.title);
-    const tiles: TileItem[] = [];
-    for (const t of src?.tiles ?? []) {
-      const app = linkOf(t)?.id ?? '';
+  cloudGroups(base).forEach((g, gi) => {
+    const src = (srcGroups[gi]?.title === g.title ? srcGroups[gi].tiles : []).filter((t) => !(t.separator || t.label === '|'));
+    const tiles = g.tiles.flatMap((t, i): TileItem[] => {
+      const app = src[i] ? (linkOf(src[i])?.id ?? '') : '';
+      if (retired.has(app)) return [];
       const w = wasm.get(app);
-      if (!w || seen.has(app) || t.separator || t.label === '|') continue;
-      seen.add(app);
-      tiles.push({ id: `webapp-${app}`, label: t.label, icon: t.icon ?? null, href: `${WASM_BASE}/${w}/`, external: true });
-    }
-    if (tiles.length) groups.push({ title: g.title, ...(g.glyph ? { glyph: g.glyph } : {}), tiles });
-  }
-  // A Kotlin/Wasm build with no tile in the Cloud > Apps groups (e.g. cloud-account) still gets its icon: the list is the 17 builds, not the tiled subset.
-  const rest = APPS.filter((a) => a.wasm && !seen.has(a.id)).map((a): TileItem => ({ id: `webapp-${a.id}`, label: a.label || a.name, icon: a.icon ?? 'ic_account_circle', href: `${WASM_BASE}/${a.wasm}/`, external: true }));
-  if (rest.length) groups.push({ title: 'More', tiles: rest });
+      if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true }];
+      // owner decision 2026-12-18: an app WITHOUT a Kotlin/Wasm build is never hidden, it is a GREY inert tile (same label and icon, no href, no tap)
+      return [app ? { ...t, href: null, external: false, grey: true } : t];
+    });
+    if (tiles.length) groups.push({ ...g, tiles });
+  });
+  const pages = APPS.filter((a) => wasm.has(a.id)).map((a): TileItem => ({ id: `webapp-${a.id}`, label: a.label || a.name, icon: a.icon ?? 'ic_account_circle', href: `${WASM_BASE}/${wasm.get(a.id)}/`, external: true }));
+  if (pages.length) groups.push({ title: 'Kotlin/Wasm pages', tiles: pages });
   return groups;
 }
 
@@ -397,7 +408,7 @@ export function appView(base: string, path: string): AppView | null {
     background: section?.background ?? 'dark',
     crumbs, related,
     aiHref: has('ai') ? joinBase(base, `${app.id}/ai/`) : null,
-    profileHref: app.id === 'cloud-account' ? null : joinBase(base, 'cloud-account/'),
+    profileHref: null,   // Cloud Account is retired (#2159): no profile page to link
     configsHref: has('configs') ? joinBase(base, `${app.id}/configs/`) : has('settings') ? joinBase(base, `${app.id}/settings/`) : null,
     portalInfo: p ? { ...p, serviceHref: joinBase(base, `${p.service}/`) } : null,
     mode, groups, sideItems,

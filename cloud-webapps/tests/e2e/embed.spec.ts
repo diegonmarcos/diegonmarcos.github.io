@@ -65,7 +65,10 @@ test('?embed=1 home has the search bar (filters), All Apps and Smart Folders', a
 
 // #2148 (owner order 2026-12-17): Cloud > WebApps and Phone > WebApps are EMBEDDED WEBPAGES in the SuperApp. In the embed layout neither route may draw the
 // site's own tab rows (Apps | WebApps | Configs, and sub tabs) or the "Live on the device" placeholder; the body is the icon page.
-const WASM = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav.json', 'utf8')).apps.filter((a: { wasm?: string }) => a.wasm) as { id: string; wasm: string }[];
+const NAVJ = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav.json', 'utf8'));
+const WB = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav-overlay.json', 'utf8')).web_builds as { published_extra: string[]; retired: string[] };
+// the PUBLISHED builds: nav.json wasm minus retired apps (no page), plus the retired-kind builds still live (nav-overlay.json web_builds)
+const WASM = [...NAVJ.apps.filter((a: { id: string; wasm?: string }) => a.wasm && !WB.retired.includes(a.id)).map((a: { wasm: string }) => ({ wasm: a.wasm })), ...WB.published_extra.map((id) => ({ wasm: id }))] as { wasm: string }[];
 const PHONE = JSON.parse(readFileSync('sites/cloudy-webapps/src/apps/phone-apps/phone-apps.json', 'utf8')).groups.flatMap((g: { tiles: { id: string }[] }) => g.tiles) as { id: string; url: string | null }[];
 for (const route of ['/cloud/webapps/', '/phone/webapps/']) {
   test(`?embed=1 ${route}: no tab row, no sub tab row, no placeholder, only the icon page`, async ({ page }) => {
@@ -82,11 +85,38 @@ for (const route of ['/cloud/webapps/', '/phone/webapps/']) {
     await expect(page.getByTestId('page-tabs')).toBeVisible();
   });
 }
-test('?embed=1 cloud/webapps lists ONLY the Cloud APKs Kotlin/Wasm builds, one tile per app, each opening that build', async ({ page }) => {
+const PARITY = JSON.parse(readFileSync('scripts/fixtures/webapps-parity-be29f1ca.json', 'utf8')) as { groups: { title: string; tiles: string[] }[]; actions: string[]; retired: Record<string, string> };
+const PUBLISHED = new Set(WASM.map((a) => a.wasm));   // slug = app id
+type NavTile = { id?: string; label: string; target?: string; separator?: boolean };
+const CLOUD = (NAVJ.superapp.sections.find((x: { id: string }) => x.id === 'cloud').tile_groups as { title: string; tiles: NavTile[] }[]);
+test('?embed=1 cloud/webapps: every group and tile of the page before be29f1cab (except retired) stays; a tile of an app WITH a published Wasm build is live, one WITHOUT is grey and inert, none is hidden; page-tabs hidden', async ({ page }) => {
   await page.goto(`${BASE}/cloud/webapps/?embed=1`);
+  await expect(page.getByTestId('page-tabs')).toBeHidden();
+  await expect(page.locator('[data-tile]').first()).toBeVisible();
+  const text = await page.locator('main, body').first().innerText();
+  for (const g of PARITY.groups) {
+    expect(text, `group ${g.title}`).toContain(g.title);
+    for (const t of g.tiles) if (!(t in PARITY.retired)) await expect(page.locator('[data-tile]', { hasText: t }).first(), `${g.title} > ${t}`).toBeVisible();
+  }
+  for (const a of PARITY.actions) await expect(page.locator('[data-tile]', { hasText: a }).first(), `action ${a}`).toBeVisible();
+  let live = 0, grey = 0;
+  for (const g of CLOUD) for (const t of g.tiles) {
+    if (t.separator || t.label === '|') continue;
+    const m = /^extapp:([^#]+)/.exec(t.target ?? '');
+    if (!m || t.label in PARITY.retired || m[1] === 'cloud-account') continue;
+    const tile = page.locator(`[data-tile="${t.id ?? t.label}"]`).first();
+    await expect(tile, `${g.title} > ${t.label} is not hidden`).toBeVisible();
+    if (PUBLISHED.has(m[1])) { live++; await expect(tile, `${t.label} live`).toHaveAttribute('href', `https://diegonmarcos.github.io/cloud-web/apps/${m[1]}/`); }
+    else { grey++; await expect(tile, `${t.label} grey`).toHaveAttribute('aria-disabled', 'true'); await expect(tile, `${t.label} inert`).not.toHaveAttribute('href', /.+/); }
+  }
+  expect(live).toBeGreaterThan(10);
+  expect(grey).toBeGreaterThan(5);
   const hrefs = await page.locator('[data-tile]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));
-  expect(new Set(hrefs).size).toBe(hrefs.length);
-  expect([...hrefs].sort()).toEqual(WASM.map((a) => `https://diegonmarcos.github.io/cloud-web/apps/${a.wasm}/`).sort());
+  for (const a of WASM) expect(hrefs).toContain(`https://diegonmarcos.github.io/cloud-web/apps/${a.wasm}/`);
+  expect(hrefs.some((h) => h?.includes('cloud-account'))).toBe(false);
+  expect(text).toContain('Kotlin/Wasm pages');
+  const noIcon = await page.locator('[data-tile]').evaluateAll((els) => els.filter((e) => !e.querySelector('.glyph svg, .glyph img')).map((e) => e.getAttribute('data-tile')));   // per tile (a mesh badge adds a second svg)
+  expect(noIcon, 'tiles without a real icon').toEqual([]);
 });
 test('?embed=1 phone/webapps draws every phone app, no sub page, a tile per app', async ({ page }) => {
   await page.goto(`${BASE}/phone/webapps/?embed=1`);

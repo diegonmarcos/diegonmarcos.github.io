@@ -93,7 +93,7 @@ export function cloudGroups(base: string): TileGroup[] {
 export const webBuilds = (): Map<string, string> => {
   const wb = (overlay as unknown as { web_builds: { published_extra: string[]; retired: string[] } }).web_builds;
   const out = new Map(APPS.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => [a.id, a.wasm as string]));
-  for (const id of wb.published_extra) if (APPS.some((a) => a.id === id) && !out.has(id)) out.set(id, id);
+  for (const id of wb.published_extra) if (!out.has(id)) out.set(id, id);
   return out;
 };
 export const retiredApps = (): string[] => (overlay as unknown as { web_builds: { retired: string[] } }).web_builds.retired;
@@ -109,7 +109,7 @@ export function webappsGroups(base: string): TileGroup[] {
   cloudGroups(base).forEach((g, gi) => {
     const src = (srcGroups[gi]?.title === g.title ? srcGroups[gi].tiles : []).filter((t) => !(t.separator || t.label === '|'));
     const tiles = g.tiles.flatMap((t, i): TileItem[] => {
-      const app = src[i] ? (linkOf(src[i])?.id ?? '') : '';
+      const app = src[i] ? (linkOf(src[i])?.id ?? (wasm.has(src[i].id ?? '') ? (src[i].id as string) : '')) : '';   // #2212 the SuperApp tile targets app://, its id is the published slug
       if (retired.has(app)) return [];
       const w = wasm.get(app);
       if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, badge: 'wasm', build: wasmBuilds.builds[w as keyof typeof wasmBuilds.builds] ?? undefined }];

@@ -505,6 +505,17 @@ jobs:
           bash build.sh build
           cd ../..
           echo "✅ Astro build complete"
+      - name: 🔨 Build Pakriti
+        id: build-pakriti
+        if:
+          contains(steps.changed-files.outputs.all_changed_files, 'c_Circus/pakriti/src/')
+
+        run: |
+          echo "🔨 Building Pakriti..."
+          cd c_Circus/pakriti
+          bash build.sh build
+          cd ../..
+          echo "✅ Pakriti build complete"
       - name: 🔨 Build Warehouse
         id: build-warehouse
         if:
@@ -610,6 +621,7 @@ jobs:
             "c_Suite/suite:suite"
             "c_Suite/tldraw:tldraw"
             "c_Circus/myAstro:myAstro"
+            "c_Circus/pakriti:pakriti"
             "c_Circus/carto:carto"
             "b-Nxs_PA/central_bank:central_bank"
             "c_Suite/myhealth-feedyourself:myhealth-feedyourself"

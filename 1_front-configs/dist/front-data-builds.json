@@ -15,6 +15,16 @@
         "limit": 100
       },
       {
+        "_doc": "#1277 Areas section: regenerate src/data/areas.json from the repo registry (_git-repos-master/0_registry/repos-github.json; keeps the committed file if GitHub is unreachable), then run tests/areas.test.mjs (placement between Profiles and Projects, every registry project once, no private names). MUST run before data_wrap and esbuild, which inline the JSON.",
+        "mod": "npm",
+        "script": "areas"
+      },
+      {
+        "_doc": "Typecheck the browser TypeScript (tsconfig.json, strict, noUnused*). Fails the build on any type error; esbuild alone does not typecheck.",
+        "mod": "npm",
+        "script": "typecheck"
+      },
+      {
         "_doc": "Wrap every *.json in src/data/ as a globalThis.PORTAL_DATA[<key>] companion (data-*.json.js). Engine: front-data-json-js-wrapper.sh.",
         "mod": "data_wrap",
         "dir": "src/data"
@@ -52,6 +62,12 @@
         "_doc": "QR code gallery page (data-driven — fetches qrcodes.json at runtime).",
         "mod": "copy",
         "files": "qrcode.html",
+        "from": "src"
+      },
+      {
+        "_doc": "#1995 VCard Personal + VCard Professional pages (static shells; the card content is rendered at runtime from qrcodes.json cards[] / contact / contacts, the same manifest the generator reads). Shared vcard-card.css + vcard-card.js.",
+        "mod": "copy",
+        "files": "vcard-*",
         "from": "src"
       },
       {
@@ -111,6 +127,11 @@
           "./public/swiper.min.css",
           "./public/swiper.min.js"
         ]
+      },
+      {
+        "_doc": "#1305 Unit tests: vitest run (tests/*.test.ts + tests/*.test.mjs, jsdom). Runs after every artefact step because some tests read the fresh dist/ (style.css budget, build output); it writes nothing, so esbuild_sw stays the last step that touches dist. Fails the build on any red test.",
+        "mod": "npm",
+        "script": "test"
       }
     ],
     "serve": {
@@ -467,10 +488,10 @@
       ]
     },
     "deploy": {},
-    "_path": "a-Lfy_CG-Zirkus/Music_DAW_LLMS",
-    "_key": "a-Lfy_CG-Zirkus__Music_DAW_LLMS",
-    "_category": "a-Lfy_CG-Zirkus",
-    "_project": "Music_DAW_LLMS"
+    "_path": "Music-Production/Music-DAW",
+    "_key": "Music-Production__Music-DAW",
+    "_category": "Music-Production",
+    "_project": "Music-DAW"
   },
   {
     "name": "Mixxx",
@@ -525,10 +546,10 @@
       ]
     },
     "deploy": {},
-    "_path": "a-Lfy_CG-Zirkus/Music_DJ-Mixer_Mixxx",
-    "_key": "a-Lfy_CG-Zirkus__Music_DJ-Mixer_Mixxx",
-    "_category": "a-Lfy_CG-Zirkus",
-    "_project": "Music_DJ-Mixer_Mixxx"
+    "_path": "Music-Production/Music-Mixer",
+    "_key": "Music-Production__Music-Mixer",
+    "_category": "Music-Production",
+    "_project": "Music-Mixer"
   },
   {
     "name": "SlabTwin 3D Warehouse",
@@ -626,6 +647,14 @@
       {
         "mod": "tsc",
         "dir": "src/scripts"
+      },
+      {
+        "_doc": "#1919: the engine tsc mod only type-checks (it discards everything but a named output), so dist/scripts/main.js was never produced and index.html loaded a 404. Bundle the ES module entry for the browser.",
+        "mod": "esbuild",
+        "input": "src/scripts/main.ts",
+        "output": "scripts/main.js",
+        "format": "esm",
+        "target": "es2020"
       },
       {
         "mod": "copy",
@@ -825,6 +854,14 @@
       {
         "mod": "tsc",
         "dir": "src/scripts"
+      },
+      {
+        "_doc": "#1919: the engine tsc mod only type-checks (it discards everything but a named output), so dist/scripts/main.js was never produced and index.html loaded a 404. Bundle the ES module entry for the browser.",
+        "mod": "esbuild",
+        "input": "src/scripts/main.ts",
+        "output": "scripts/main.js",
+        "format": "esm",
+        "target": "es2020"
       },
       {
         "mod": "copy",
@@ -1173,326 +1210,6 @@
     "_key": "a_Portals__cloud",
     "_category": "a_Portals",
     "_project": "cloud"
-  },
-  {
-    "name": "FinTerminal",
-    "framework": "vanilla",
-    "port": 8024,
-    "src": "src",
-    "dist": "dist",
-    "api": {
-      "base": "https://api.diegonmarcos.com/fin-api",
-      "ws": "wss://api.diegonmarcos.com/fin-api/api/v1/ws"
-    },
-    "apps": {
-      "valuation": {
-        "url": "/valuation/",
-        "_note": "Valuation Modelling section. Set to empty string to show placeholder until the valuation app is wired."
-      }
-    },
-    "build": [
-      {
-        "_doc": "Wrap every *.json in src/data/ as a globalThis.PORTAL_DATA[<key>] companion (data-*.json.js). Engine: front-data-json-js-wrapper.sh.",
-        "mod": "data_wrap",
-        "dir": "src/data"
-      },
-      {
-        "_doc": "Ship the wrapped data-*.json.js companions to dist/ root, so HTML can load them with <script src=\"data-<KEY>.json.js\"></script> — no fetch, no CORS.",
-        "mod": "copy",
-        "files": "data-*.json.js",
-        "from": "src/data"
-      },
-      {
-        "mod": "sass",
-        "input": "src/scss/main.scss",
-        "output": "style.css"
-      },
-      {
-        "mod": "esbuild",
-        "input": "src/typescript/main.ts",
-        "output": "script.js",
-        "format": "iife",
-        "target": "es2020"
-      },
-      {
-        "mod": "copy",
-        "files": "index.html",
-        "from": "src"
-      },
-      {
-        "mod": "symlink",
-        "files": "public"
-      },
-      {
-        "_doc": "Inject navigator.serviceWorker.register(...) before </head>. MUST run BEFORE esbuild_sw so the modified HTML feeds into BUILD_HASH.",
-        "mod": "sw_register",
-        "files": "index.html"
-      },
-      {
-        "_doc": "Inject single-namespace observability SDK (Sentry/OpenObserve-style). Mirrors console.* + errors + SW lifecycle to OPFS console.log. window.consoleLogs.{captureException, captureMessage, addBreadcrumb, read, readJSON, tail, clear, download}.",
-        "mod": "console_log",
-        "files": "index.html"
-      },
-      {
-        "_doc": "MUST run last — hashes the dist artifacts above to derive BUILD_HASH and inject it into the SW bundle.",
-        "mod": "esbuild_sw",
-        "input": "src/typescript/script-service-worker.ts",
-        "output": "script-service-worker.js",
-        "format": "iife",
-        "target": "es2020",
-        "hash_of": [
-          "index.html",
-          "script.js",
-          "style.css"
-        ],
-        "precache": [
-          "./",
-          "./index.html",
-          "./script.js",
-          "./style.css"
-        ]
-      }
-    ],
-    "serve": {
-      "mode": "auto",
-      "dir": "src",
-      "watch": [
-        {
-          "mod": "sass",
-          "input": "scss/main.scss",
-          "output": "style.css"
-        },
-        {
-          "mod": "esbuild",
-          "input": "typescript/main.ts",
-          "output": "script.js",
-          "format": "iife",
-          "target": "es2020"
-        }
-      ]
-    },
-    "deploy": {},
-    "_path": "b-Nxs_Blmmbrg/fin-terminal",
-    "_key": "b-Nxs_Blmmbrg__fin-terminal",
-    "_category": "b-Nxs_Blmmbrg",
-    "_project": "fin-terminal"
-  },
-  {
-    "name": "MarketWatch",
-    "framework": "vanilla",
-    "port": 8010,
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Wrap every *.json in src/data/ as a globalThis.PORTAL_DATA[<key>] companion (data-*.json.js). Engine: front-data-json-js-wrapper.sh.",
-        "mod": "data_wrap",
-        "dir": "src/data"
-      },
-      {
-        "_doc": "Ship the wrapped data-*.json.js companions to dist/ root, so HTML can load them with <script src=\"data-<KEY>.json.js\"></script> — no fetch, no CORS.",
-        "mod": "copy",
-        "files": "data-*.json.js",
-        "from": "src/data"
-      },
-      {
-        "mod": "sass",
-        "input": "src/scss/main.scss",
-        "output": "style.css"
-      },
-      {
-        "mod": "esbuild",
-        "input": "src/typescript/main.ts",
-        "output": "script.js",
-        "format": "iife",
-        "target": "es2020"
-      },
-      {
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      },
-      {
-        "mod": "symlink",
-        "files": "public"
-      },
-      {
-        "_doc": "Inject navigator.serviceWorker.register(...) before </head>. MUST run BEFORE esbuild_sw so the modified HTML feeds into BUILD_HASH.",
-        "mod": "sw_register",
-        "files": "index.html"
-      },
-      {
-        "_doc": "Inject single-namespace observability SDK (Sentry/OpenObserve-style). Mirrors console.* + errors + SW lifecycle to OPFS console.log. window.consoleLogs.{captureException, captureMessage, addBreadcrumb, read, readJSON, tail, clear, download}.",
-        "mod": "console_log",
-        "files": "index.html"
-      },
-      {
-        "_doc": "MUST run last — hashes the dist artifacts above to derive BUILD_HASH and inject it into the SW bundle.",
-        "mod": "esbuild_sw",
-        "input": "src/typescript/script-service-worker.ts",
-        "output": "script-service-worker.js",
-        "format": "iife",
-        "target": "es2020",
-        "hash_of": [
-          "index.html",
-          "script.js",
-          "style.css"
-        ],
-        "precache": [
-          "./",
-          "./index.html",
-          "./script.js",
-          "./style.css"
-        ]
-      }
-    ],
-    "serve": {
-      "mode": "auto",
-      "dir": "src",
-      "watch": [
-        {
-          "mod": "sass",
-          "input": "scss/main.scss",
-          "output": "style.css"
-        },
-        {
-          "mod": "esbuild",
-          "input": "typescript/main.ts",
-          "output": "script.js",
-          "format": "iife",
-          "target": "es2020"
-        }
-      ]
-    },
-    "deploy": {},
-    "_path": "b-Nxs_Blmmbrg/market_watch",
-    "_key": "b-Nxs_Blmmbrg__market_watch",
-    "_category": "b-Nxs_Blmmbrg",
-    "_project": "market_watch"
-  },
-  {
-    "name": "GDELTNews",
-    "framework": "vanilla",
-    "port": 8029,
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Wrap every *.json in src/data/ as a globalThis.PORTAL_DATA[<key>] companion (data-*.json.js). Engine: front-data-json-js-wrapper.sh.",
-        "mod": "data_wrap",
-        "dir": "src/data"
-      },
-      {
-        "_doc": "Ship the wrapped data-*.json.js companions to dist/ root, so HTML can load them with <script src=\"data-<KEY>.json.js\"></script> — no fetch, no CORS.",
-        "mod": "copy",
-        "files": "data-*.json.js",
-        "from": "src/data"
-      },
-      {
-        "mod": "sass",
-        "input": "src/scss/main.scss",
-        "output": "style.css"
-      },
-      {
-        "mod": "esbuild",
-        "input": "src/typescript/main.ts",
-        "output": "script.js",
-        "format": "iife",
-        "target": "es2020"
-      },
-      {
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      },
-      {
-        "mod": "symlink",
-        "files": "public"
-      },
-      {
-        "_doc": "Inject navigator.serviceWorker.register(...) before </head>. MUST run BEFORE esbuild_sw so the modified HTML feeds into BUILD_HASH.",
-        "mod": "sw_register",
-        "files": "index.html"
-      },
-      {
-        "_doc": "Inject single-namespace observability SDK (Sentry/OpenObserve-style). Mirrors console.* + errors + SW lifecycle to OPFS console.log. window.consoleLogs.{captureException, captureMessage, addBreadcrumb, read, readJSON, tail, clear, download}.",
-        "mod": "console_log",
-        "files": "index.html"
-      },
-      {
-        "_doc": "MUST run last — hashes the dist artifacts above to derive BUILD_HASH and inject it into the SW bundle.",
-        "mod": "esbuild_sw",
-        "input": "src/typescript/script-service-worker.ts",
-        "output": "script-service-worker.js",
-        "format": "iife",
-        "target": "es2020",
-        "hash_of": [
-          "index.html",
-          "script.js",
-          "style.css"
-        ],
-        "precache": [
-          "./",
-          "./index.html",
-          "./script.js",
-          "./style.css"
-        ]
-      }
-    ],
-    "serve": {
-      "mode": "auto",
-      "dir": "src",
-      "watch": [
-        {
-          "mod": "sass",
-          "input": "scss/main.scss",
-          "output": "style.css"
-        },
-        {
-          "mod": "esbuild",
-          "input": "typescript/main.ts",
-          "output": "script.js",
-          "format": "iife",
-          "target": "es2020"
-        }
-      ]
-    },
-    "deploy": {},
-    "_path": "b-Nxs_Blmmbrg/news",
-    "_key": "b-Nxs_Blmmbrg__news",
-    "_category": "b-Nxs_Blmmbrg",
-    "_project": "news"
-  },
-  {
-    "name": "CentralBank",
-    "framework": "vanilla",
-    "port": 8011,
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Wrap every *.json in src/data/ as a globalThis.PORTAL_DATA[<key>] companion (data-*.json.js). Engine: front-data-json-js-wrapper.sh.",
-        "mod": "data_wrap",
-        "dir": "src/data"
-      },
-      {
-        "_doc": "Ship the wrapped data-*.json.js companions to dist/ root, so HTML can load them with <script src=\"data-<KEY>.json.js\"></script> — no fetch, no CORS.",
-        "mod": "copy",
-        "files": "data-*.json.js",
-        "from": "src/data"
-      },
-      {
-        "mod": "vite"
-      }
-    ],
-    "serve": {
-      "mode": "vite"
-    },
-    "deploy": {},
-    "_path": "b-Nxs_PA/central_bank",
-    "_key": "b-Nxs_PA__central_bank",
-    "_category": "b-Nxs_PA",
-    "_project": "central_bank"
   },
   {
     "name": "My Financials",
@@ -2376,6 +2093,12 @@
         "from": "src/js"
       },
       {
+        "_doc": "#1980: same-origin thumbnails (WebP, one per media file the data names, videos as first-frame posters), generated by gen-media.py from the data files; the runtime (img-fallback.js + mysocials-media-manifest.js) serves every image from them and keeps the full file for the tap viewers. The copy mod is flat, so the thumbnails are mt-<hash>.webp in dist/ root.",
+        "mod": "copy",
+        "files": "mt-*.webp",
+        "from": "src/media-t"
+      },
+      {
         "mod": "sass",
         "input": "src/scss/main.scss",
         "output": "style.css"
@@ -2422,6 +2145,12 @@
         "output": "style-icq.css"
       },
       {
+        "_doc": "#1999 DMs page: every channel a card (Show QR code | Open | Copy), light/dark.",
+        "mod": "sass",
+        "input": "src/scss/theme-dms.scss",
+        "output": "style-dms.css"
+      },
+      {
         "mod": "sass",
         "input": "src/scss/theme-shelf.scss",
         "output": "style-shelf.css"
@@ -2452,11 +2181,49 @@
         "output": "style-facebook-diegonmarcos.css"
       },
       {
+        "_doc": "#2020 Personal portfolio (portfolio.html, embedded by Cloud Me > Pers > Personal): one stylesheet, the page bundle (no three.js in it) and the 3D bundle it loads lazily (three 0.162.0, the version the rest of the site bundles; never a runtime CDN). Content is declared in src/data/portfolio.json and resolved against the published data files by gen-portfolio.py (src/data/portfolio-data.json). Guard: test-portfolio.js (mysocials-build.yml). Licences: LICENSES-portfolio.md.",
+        "mod": "sass",
+        "input": "src/scss/theme-portfolio.scss",
+        "output": "style-portfolio.css"
+      },
+      {
+        "mod": "esbuild",
+        "input": "src/typescript/portfolio.ts",
+        "output": "portfolio.js",
+        "format": "iife",
+        "target": "es2020"
+      },
+      {
+        "mod": "esbuild",
+        "input": "src/typescript/portfolio-3d.ts",
+        "output": "portfolio-3d.js",
+        "format": "iife",
+        "target": "es2020"
+      },
+      {
+        "_doc": "#2020 the portfolio's display face (Instrument Serif, SIL OFL 1.1, src/fonts/OFL.txt), self-hosted.",
+        "mod": "copy",
+        "files": "*.woff2",
+        "from": "src/fonts"
+      },
+      {
+        "_doc": "#2020 the portfolio portrait (cut from the profile photo by gen-portfolio.py).",
+        "mod": "copy",
+        "files": "portfolio-portrait.webp",
+        "from": "src/media"
+      },
+      {
         "mod": "esbuild",
         "input": "src/typescript/main.ts",
         "output": "script.js",
         "format": "iife",
         "target": "es2020"
+      },
+      {
+        "_doc": "#2013 Articles: the owner's static GONZO archive page (src/articles.html, published verbatim), served at https://diegonmarcos.github.io/mySocials/articles.html and embedded by Cloud Me > Pers > Refs > Articles. The *.html copy below already ships it; this step names it so the dist guard (mysocials-build.yml) can assert it.",
+        "mod": "copy",
+        "files": "articles.html",
+        "from": "src"
       },
       {
         "_doc": "Each theme is a real static page (index.html=mySocials media aggregator, orkut.html, instagram.html, ...) so every route is a bookmarkable, crawlable file. The 3 instagram-*.html pages are symlinks to _instagram-profile.html — cp dereferences them into 3 real files here, so the shared source itself must NOT ship as its own route.",
@@ -2543,7 +2310,23 @@
           "style-shelf.css",
           "style-vinyl.css",
           "style-story.css",
-          "style-facebook-diegonmarcos.css"
+          "style-facebook-diegonmarcos.css",
+          "img-fallback.js",
+          "mysocials-media-manifest.js",
+          "data-bar-cellar.json.js",
+          "data-facebook-diegonmarcos.json.js",
+          "data-ig0-diegocnmarcos_.json.js",
+          "data-ig1-diegocmarcos_.json.js",
+          "data-ig2-diegonmarcos.json.js",
+          "data-linkedin.json.js",
+          "data-menu.json.js",
+          "data-mySocials.json.js",
+          "data-pinterest.json.js",
+          "data-shelf.json.js",
+          "data-theater.json.js",
+          "data-tidal.json.js",
+          "data-vinyl.json.js",
+          "data-youtube.json.js"
         ],
         "precache": [
           "./",
@@ -2685,99 +2468,6 @@
     "_key": "b_Projects__galaxy",
     "_category": "b_Projects",
     "_project": "galaxy"
-  },
-  {
-    "name": "Sailyng",
-    "framework": "vanilla",
-    "port": 8023,
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Wrap every *.json in src/data/ as a globalThis.PORTAL_DATA[<key>] companion (data-*.json.js). Engine: front-data-json-js-wrapper.sh.",
-        "mod": "data_wrap",
-        "dir": "src/data"
-      },
-      {
-        "_doc": "Ship the wrapped data-*.json.js companions to dist/ root, so HTML can load them with <script src=\"data-<KEY>.json.js\"></script> — no fetch, no CORS.",
-        "mod": "copy",
-        "files": "data-*.json.js",
-        "from": "src/data"
-      },
-      {
-        "mod": "sass",
-        "input": "src/scss/main.scss",
-        "output": "style.css"
-      },
-      {
-        "mod": "esbuild",
-        "input": "src/typescript/main.ts",
-        "output": "script.js",
-        "format": "iife",
-        "target": "es2020"
-      },
-      {
-        "mod": "copy",
-        "files": "index.html",
-        "from": "src"
-      },
-      {
-        "mod": "symlink",
-        "files": "public"
-      },
-      {
-        "_doc": "Inject navigator.serviceWorker.register(...) before </head>. MUST run BEFORE esbuild_sw so the modified HTML feeds into BUILD_HASH.",
-        "mod": "sw_register",
-        "files": "index.html"
-      },
-      {
-        "_doc": "Inject single-namespace observability SDK (Sentry/OpenObserve-style). Mirrors console.* + errors + SW lifecycle to OPFS console.log. window.consoleLogs.{captureException, captureMessage, addBreadcrumb, read, readJSON, tail, clear, download}.",
-        "mod": "console_log",
-        "files": "index.html"
-      },
-      {
-        "_doc": "MUST run last — hashes the dist artifacts above to derive BUILD_HASH and inject it into the SW bundle.",
-        "mod": "esbuild_sw",
-        "input": "src/typescript/script-service-worker.ts",
-        "output": "script-service-worker.js",
-        "format": "iife",
-        "target": "es2020",
-        "hash_of": [
-          "index.html",
-          "script.js",
-          "style.css"
-        ],
-        "precache": [
-          "./",
-          "./index.html",
-          "./script.js",
-          "./style.css"
-        ]
-      }
-    ],
-    "serve": {
-      "mode": "auto",
-      "dir": "src",
-      "watch": [
-        {
-          "mod": "sass",
-          "input": "scss/main.scss",
-          "output": "style.css"
-        },
-        {
-          "mod": "esbuild",
-          "input": "typescript/main.ts",
-          "output": "script.js",
-          "format": "iife",
-          "target": "es2020"
-        }
-      ]
-    },
-    "deploy": {},
-    "_path": "c-Stk_DsX/sailytics",
-    "_key": "c-Stk_DsX__sailytics",
-    "_category": "c-Stk_DsX",
-    "_project": "sailytics"
   },
   {
     "name": "Carto",
@@ -3048,6 +2738,30 @@
     "_key": "c_Circus__others",
     "_category": "c_Circus",
     "_project": "others"
+  },
+  {
+    "name": "pakriti",
+    "framework": "vanilla",
+    "port": 8064,
+    "src": "src",
+    "dist": "dist",
+    "build": [
+      {
+        "_doc": "Single self-contained page (Rogi Pariksha Patrika, Ayurvedic clinical profile): shipped as written.",
+        "mod": "copy",
+        "files": "index.html",
+        "from": "src"
+      }
+    ],
+    "serve": {
+      "mode": "auto",
+      "dir": "src"
+    },
+    "deploy": {},
+    "_path": "c_Circus/pakriti",
+    "_key": "c_Circus__pakriti",
+    "_category": "c_Circus",
+    "_project": "pakriti"
   },
   {
     "name": "Sheets (Grist)",
@@ -3603,728 +3317,6 @@
     "_key": "c_Suite__tldraw",
     "_category": "c_Suite",
     "_project": "tldraw"
-  },
-  {
-    "name": "AI Chat",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/ai-chat",
-    "_key": "cloud-webapps__ai-chat",
-    "_category": "cloud-webapps",
-    "_project": "ai-chat"
-  },
-  {
-    "name": "C3-Bot",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/c3-bot",
-    "_key": "cloud-webapps__c3-bot",
-    "_category": "cloud-webapps",
-    "_project": "c3-bot"
-  },
-  {
-    "name": "C3 DNS and Routing",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/c3-dns-routing",
-    "_key": "cloud-webapps__c3-dns-routing",
-    "_category": "cloud-webapps",
-    "_project": "c3-dns-routing"
-  },
-  {
-    "name": "C3 Mail",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/c3-mail",
-    "_key": "cloud-webapps__c3-mail",
-    "_category": "cloud-webapps",
-    "_project": "c3-mail"
-  },
-  {
-    "name": "C3 MCP and APIs",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/c3-mcp-apis",
-    "_key": "cloud-webapps__c3-mcp-apis",
-    "_category": "cloud-webapps",
-    "_project": "c3-mcp-apis"
-  },
-  {
-    "name": "C3 Observability",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/c3-observability",
-    "_key": "cloud-webapps__c3-observability",
-    "_category": "cloud-webapps",
-    "_project": "c3-observability"
-  },
-  {
-    "name": "C3 Security and Network",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/c3-security-network",
-    "_key": "cloud-webapps__c3-security-network",
-    "_category": "cloud-webapps",
-    "_project": "c3-security-network"
-  },
-  {
-    "name": "Cloud Browser",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-browser",
-    "_key": "cloud-webapps__cloud-browser",
-    "_category": "cloud-webapps",
-    "_project": "cloud-browser"
-  },
-  {
-    "name": "Cloud C3",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-c3",
-    "_key": "cloud-webapps__cloud-c3",
-    "_category": "cloud-webapps",
-    "_project": "cloud-c3"
-  },
-  {
-    "name": "Cloud Calc",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-calc",
-    "_key": "cloud-webapps__cloud-calc",
-    "_category": "cloud-webapps",
-    "_project": "cloud-calc"
-  },
-  {
-    "name": "Cloud Camera",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-camera",
-    "_key": "cloud-webapps__cloud-camera",
-    "_category": "cloud-webapps",
-    "_project": "cloud-camera"
-  },
-  {
-    "name": "Cloud Chat",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-chat",
-    "_key": "cloud-webapps__cloud-chat",
-    "_category": "cloud-webapps",
-    "_project": "cloud-chat"
-  },
-  {
-    "name": "Cloud Code",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-code",
-    "_key": "cloud-webapps__cloud-code",
-    "_category": "cloud-webapps",
-    "_project": "cloud-code"
-  },
-  {
-    "name": "Cloud Contacts",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-contacts",
-    "_key": "cloud-webapps__cloud-contacts",
-    "_category": "cloud-webapps",
-    "_project": "cloud-contacts"
-  },
-  {
-    "name": "Cloud Dialer",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-dialer",
-    "_key": "cloud-webapps__cloud-dialer",
-    "_category": "cloud-webapps",
-    "_project": "cloud-dialer"
-  },
-  {
-    "name": "Cloud Drive",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-drive",
-    "_key": "cloud-webapps__cloud-drive",
-    "_category": "cloud-webapps",
-    "_project": "cloud-drive"
-  },
-  {
-    "name": "Cloud Gallery",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-gallery",
-    "_key": "cloud-webapps__cloud-gallery",
-    "_category": "cloud-webapps",
-    "_project": "cloud-gallery"
-  },
-  {
-    "name": "Cloud Keyboard",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-keyboard",
-    "_key": "cloud-webapps__cloud-keyboard",
-    "_category": "cloud-webapps",
-    "_project": "cloud-keyboard"
-  },
-  {
-    "name": "Cloud KG Store",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-kg-store",
-    "_key": "cloud-webapps__cloud-kg-store",
-    "_category": "cloud-webapps",
-    "_project": "cloud-kg-store"
-  },
-  {
-    "name": "Cloud Mail",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-mail",
-    "_key": "cloud-webapps__cloud-mail",
-    "_category": "cloud-webapps",
-    "_project": "cloud-mail"
-  },
-  {
-    "name": "Cloud Messenger (Matrix)",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-matrix",
-    "_key": "cloud-webapps__cloud-matrix",
-    "_category": "cloud-webapps",
-    "_project": "cloud-matrix"
-  },
-  {
-    "name": "Cloud Me",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-me",
-    "_key": "cloud-webapps__cloud-me",
-    "_category": "cloud-webapps",
-    "_project": "cloud-me"
-  },
-  {
-    "name": "Cloud Media Center",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-media",
-    "_key": "cloud-webapps__cloud-media",
-    "_category": "cloud-webapps",
-    "_project": "cloud-media"
-  },
-  {
-    "name": "Cloud MyTerminal",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-myterminal",
-    "_key": "cloud-webapps__cloud-myterminal",
-    "_category": "cloud-webapps",
-    "_project": "cloud-myterminal"
-  },
-  {
-    "name": "Cloud Navigation",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-nav",
-    "_key": "cloud-webapps__cloud-nav",
-    "_category": "cloud-webapps",
-    "_project": "cloud-nav"
-  },
-  {
-    "name": "Cloud News",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-news",
-    "_key": "cloud-webapps__cloud-news",
-    "_category": "cloud-webapps",
-    "_project": "cloud-news"
-  },
-  {
-    "name": "Cloud Notes",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-notes",
-    "_key": "cloud-webapps__cloud-notes",
-    "_category": "cloud-webapps",
-    "_project": "cloud-notes"
-  },
-  {
-    "name": "Cloud Office",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-office",
-    "_key": "cloud-webapps__cloud-office",
-    "_category": "cloud-webapps",
-    "_project": "cloud-office"
-  },
-  {
-    "name": "Cloud Search",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-search",
-    "_key": "cloud-webapps__cloud-search",
-    "_category": "cloud-webapps",
-    "_project": "cloud-search"
-  },
-  {
-    "name": "Cloud Store",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-store",
-    "_key": "cloud-webapps__cloud-store",
-    "_category": "cloud-webapps",
-    "_project": "cloud-store"
-  },
-  {
-    "name": "Cloud SuperApp",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-superapp",
-    "_key": "cloud-webapps__cloud-superapp",
-    "_category": "cloud-webapps",
-    "_project": "cloud-superapp"
-  },
-  {
-    "name": "Cloud SuperIntel",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-superintel",
-    "_key": "cloud-webapps__cloud-superintel",
-    "_category": "cloud-webapps",
-    "_project": "cloud-superintel"
-  },
-  {
-    "name": "Cloud Tasks",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-tasks",
-    "_key": "cloud-webapps__cloud-tasks",
-    "_category": "cloud-webapps",
-    "_project": "cloud-tasks"
-  },
-  {
-    "name": "Cloud Terminal",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-terminal",
-    "_key": "cloud-webapps__cloud-terminal",
-    "_category": "cloud-webapps",
-    "_project": "cloud-terminal"
-  },
-  {
-    "name": "Cloud Tools (Small LLMs)",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-tools-small-llms",
-    "_key": "cloud-webapps__cloud-tools-small-llms",
-    "_category": "cloud-webapps",
-    "_project": "cloud-tools-small-llms"
-  },
-  {
-    "name": "Cloud Vault",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-vault",
-    "_key": "cloud-webapps__cloud-vault",
-    "_category": "cloud-webapps",
-    "_project": "cloud-vault"
-  },
-  {
-    "name": "Cloud Wallet",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-wallet",
-    "_key": "cloud-webapps__cloud-wallet",
-    "_category": "cloud-webapps",
-    "_project": "cloud-wallet"
-  },
-  {
-    "name": "Cloud Writer",
-    "framework": "vanilla",
-    "src": "src",
-    "dist": "dist",
-    "build": [
-      {
-        "_doc": "Copy the static landing page to dist.",
-        "mod": "copy",
-        "files": "*.html",
-        "from": "src"
-      }
-    ],
-    "deploy": {},
-    "_path": "cloud-webapps/cloud-writer",
-    "_key": "cloud-webapps__cloud-writer",
-    "_category": "cloud-webapps",
-    "_project": "cloud-writer"
   },
   {
     "name": "c_root",

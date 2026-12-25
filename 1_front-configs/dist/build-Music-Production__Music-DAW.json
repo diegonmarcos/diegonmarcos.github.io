@@ -1,7 +1,7 @@
 {
-  "name": "Mixxx",
+  "name": "LMMS",
   "framework": "vanilla",
-  "port": 8034,
+  "port": 8035,
   "src": "src",
   "dist": "dist",
   "build": [
@@ -52,11 +52,11 @@
   },
   "deploy": {},
   "_resolved": {
-    "path": "a-Lfy_CG-Zirkus/Music_DJ-Mixer_Mixxx",
-    "category": "a-Lfy_CG-Zirkus",
-    "project": "Music_DJ-Mixer_Mixxx",
-    "key": "a-Lfy_CG-Zirkus__Music_DJ-Mixer_Mixxx",
-    "port": 8034,
+    "path": "Music-Production/Music-DAW",
+    "category": "Music-Production",
+    "project": "Music-DAW",
+    "key": "Music-Production__Music-DAW",
+    "port": 8035,
     "framework": "vanilla",
     "src": "src",
     "dist": "dist",
@@ -71,9 +71,10 @@
       }
     },
     "deploy": {
-      "deployed": true,
-      "deploy_name": "Music_DJ-Mixer_Mixxx",
-      "url": "https://diegonmarcos.github.io/Music_DJ-Mixer_Mixxx"
+      "deployed": false,
+      "deploy_name": "Music-DAW",
+      "url": null,
+      "reason": "no entry in ship.yml PROJECTS=()"
     },
     "consumers": [],
     "has_package_json": false,

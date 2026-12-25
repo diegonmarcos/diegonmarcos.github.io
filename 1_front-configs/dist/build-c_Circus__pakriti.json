@@ -1,23 +1,28 @@
 {
-  "name": "Cloud Search",
+  "name": "pakriti",
   "framework": "vanilla",
+  "port": 8064,
   "src": "src",
   "dist": "dist",
   "build": [
     {
-      "_doc": "Copy the static landing page to dist.",
+      "_doc": "Single self-contained page (Rogi Pariksha Patrika, Ayurvedic clinical profile): shipped as written.",
       "mod": "copy",
-      "files": "*.html",
+      "files": "index.html",
       "from": "src"
     }
   ],
+  "serve": {
+    "mode": "auto",
+    "dir": "src"
+  },
   "deploy": {},
   "_resolved": {
-    "path": "cloud-webapps/cloud-search",
-    "category": "cloud-webapps",
-    "project": "cloud-search",
-    "key": "cloud-webapps__cloud-search",
-    "port": 8000,
+    "path": "c_Circus/pakriti",
+    "category": "c_Circus",
+    "project": "pakriti",
+    "key": "c_Circus__pakriti",
+    "port": 8064,
     "framework": "vanilla",
     "src": "src",
     "dist": "dist",
@@ -33,10 +38,12 @@
     },
     "deploy": {
       "deployed": true,
-      "deploy_name": "cloud-webapps/cloud-search",
-      "url": "https://diegonmarcos.github.io/cloud-webapps/cloud-search"
+      "deploy_name": "pakriti",
+      "url": "https://diegonmarcos.github.io/pakriti"
     },
-    "consumers": [],
+    "consumers": [
+      "Prakriti"
+    ],
     "has_package_json": false,
     "has_manifest": false
   }

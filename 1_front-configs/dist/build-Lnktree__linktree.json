@@ -14,6 +14,16 @@
       "limit": 100
     },
     {
+      "_doc": "#1277 Areas section: regenerate src/data/areas.json from the repo registry (_git-repos-master/0_registry/repos-github.json; keeps the committed file if GitHub is unreachable), then run tests/areas.test.mjs (placement between Profiles and Projects, every registry project once, no private names). MUST run before data_wrap and esbuild, which inline the JSON.",
+      "mod": "npm",
+      "script": "areas"
+    },
+    {
+      "_doc": "Typecheck the browser TypeScript (tsconfig.json, strict, noUnused*). Fails the build on any type error; esbuild alone does not typecheck.",
+      "mod": "npm",
+      "script": "typecheck"
+    },
+    {
       "_doc": "Wrap every *.json in src/data/ as a globalThis.PORTAL_DATA[<key>] companion (data-*.json.js). Engine: front-data-json-js-wrapper.sh.",
       "mod": "data_wrap",
       "dir": "src/data"
@@ -51,6 +61,12 @@
       "_doc": "QR code gallery page (data-driven — fetches qrcodes.json at runtime).",
       "mod": "copy",
       "files": "qrcode.html",
+      "from": "src"
+    },
+    {
+      "_doc": "#1995 VCard Personal + VCard Professional pages (static shells; the card content is rendered at runtime from qrcodes.json cards[] / contact / contacts, the same manifest the generator reads). Shared vcard-card.css + vcard-card.js.",
+      "mod": "copy",
+      "files": "vcard-*",
       "from": "src"
     },
     {
@@ -110,6 +126,11 @@
         "./public/swiper.min.css",
         "./public/swiper.min.js"
       ]
+    },
+    {
+      "_doc": "#1305 Unit tests: vitest run (tests/*.test.ts + tests/*.test.mjs, jsdom). Runs after every artefact step because some tests read the fresh dist/ (style.css budget, build output); it writes nothing, so esbuild_sw stays the last step that touches dist. Fails the build on any red test.",
+      "mod": "npm",
+      "script": "test"
     }
   ],
   "serve": {

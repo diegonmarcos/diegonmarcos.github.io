@@ -146,9 +146,10 @@
       }
     },
     "deploy": {
-      "deployed": true,
+      "deployed": false,
       "deploy_name": "cloud",
-      "url": "https://diegonmarcos.github.io/cloud"
+      "url": null,
+      "reason": "no entry in ship.yml PROJECTS=()"
     },
     "consumers": [],
     "has_package_json": true,

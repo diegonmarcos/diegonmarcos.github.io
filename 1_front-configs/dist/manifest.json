@@ -4,10 +4,10 @@
     "timestamp": "",
     "schema": "front-data/v1"
   },
-  "projects": 92,
+  "projects": 50,
   "outputs": {
     "consolidated": 1,
     "per_concern": 8,
-    "per_project": 92
+    "per_project": 50
   }
 }

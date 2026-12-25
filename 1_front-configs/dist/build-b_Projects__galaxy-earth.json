@@ -38,8 +38,7 @@
       "url": "https://diegonmarcos.github.io/galaxy-earth"
     },
     "consumers": [
-      "Galaxy - Earth",
-      "Games 3D"
+      "Galaxy - Earth"
     ],
     "has_package_json": true,
     "has_manifest": false

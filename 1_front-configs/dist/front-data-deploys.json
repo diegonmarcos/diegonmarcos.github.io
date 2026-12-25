@@ -4,14 +4,6 @@
     "deploy_name": "."
   },
   {
-    "path": "a_Portals/cloud",
-    "deploy_name": "cloud"
-  },
-  {
-    "path": "a_Portals/cloud-superapp",
-    "deploy_name": "cloud-superapp"
-  },
-  {
     "path": "a_Portals/cloud-web",
     "deploy_name": "cloud-web"
   },
@@ -108,6 +100,10 @@
     "deploy_name": "myAstro"
   },
   {
+    "path": "c_Circus/pakriti",
+    "deploy_name": "pakriti"
+  },
+  {
     "path": "c_Circus/carto",
     "deploy_name": "carto"
   },
@@ -172,152 +168,16 @@
     "deploy_name": "deepsc-x"
   },
   {
-    "path": "cloud-webapps/_shared",
+    "path": "cloud-webapps/sites/cloudy-webapps",
     "deploy_name": "cloud-webapps"
   },
   {
-    "path": "cloud-webapps/ai-chat",
-    "deploy_name": "cloud-webapps/ai-chat"
+    "path": "cloud-webapps/sites/cloudy-c3",
+    "deploy_name": "cloudy-c3"
   },
   {
-    "path": "cloud-webapps/c3-bot",
-    "deploy_name": "cloud-webapps/c3-bot"
-  },
-  {
-    "path": "cloud-webapps/c3-dns-routing",
-    "deploy_name": "cloud-webapps/c3-dns-routing"
-  },
-  {
-    "path": "cloud-webapps/c3-mail",
-    "deploy_name": "cloud-webapps/c3-mail"
-  },
-  {
-    "path": "cloud-webapps/c3-mcp-apis",
-    "deploy_name": "cloud-webapps/c3-mcp-apis"
-  },
-  {
-    "path": "cloud-webapps/c3-observability",
-    "deploy_name": "cloud-webapps/c3-observability"
-  },
-  {
-    "path": "cloud-webapps/c3-security-network",
-    "deploy_name": "cloud-webapps/c3-security-network"
-  },
-  {
-    "path": "cloud-webapps/cloud-browser",
-    "deploy_name": "cloud-webapps/cloud-browser"
-  },
-  {
-    "path": "cloud-webapps/cloud-c3",
-    "deploy_name": "cloud-webapps/cloud-c3"
-  },
-  {
-    "path": "cloud-webapps/cloud-calc",
-    "deploy_name": "cloud-webapps/cloud-calc"
-  },
-  {
-    "path": "cloud-webapps/cloud-camera",
-    "deploy_name": "cloud-webapps/cloud-camera"
-  },
-  {
-    "path": "cloud-webapps/cloud-chat",
-    "deploy_name": "cloud-webapps/cloud-chat"
-  },
-  {
-    "path": "cloud-webapps/cloud-code",
-    "deploy_name": "cloud-webapps/cloud-code"
-  },
-  {
-    "path": "cloud-webapps/cloud-contacts",
-    "deploy_name": "cloud-webapps/cloud-contacts"
-  },
-  {
-    "path": "cloud-webapps/cloud-dialer",
-    "deploy_name": "cloud-webapps/cloud-dialer"
-  },
-  {
-    "path": "cloud-webapps/cloud-drive",
-    "deploy_name": "cloud-webapps/cloud-drive"
-  },
-  {
-    "path": "cloud-webapps/cloud-gallery",
-    "deploy_name": "cloud-webapps/cloud-gallery"
-  },
-  {
-    "path": "cloud-webapps/cloud-keyboard",
-    "deploy_name": "cloud-webapps/cloud-keyboard"
-  },
-  {
-    "path": "cloud-webapps/cloud-mail",
-    "deploy_name": "cloud-webapps/cloud-mail"
-  },
-  {
-    "path": "cloud-webapps/cloud-matrix",
-    "deploy_name": "cloud-webapps/cloud-matrix"
-  },
-  {
-    "path": "cloud-webapps/cloud-me",
-    "deploy_name": "cloud-webapps/cloud-me"
-  },
-  {
-    "path": "cloud-webapps/cloud-media",
-    "deploy_name": "cloud-webapps/cloud-media"
-  },
-  {
-    "path": "cloud-webapps/cloud-myterminal",
-    "deploy_name": "cloud-webapps/cloud-myterminal"
-  },
-  {
-    "path": "cloud-webapps/cloud-nav",
-    "deploy_name": "cloud-webapps/cloud-nav"
-  },
-  {
-    "path": "cloud-webapps/cloud-news",
-    "deploy_name": "cloud-webapps/cloud-news"
-  },
-  {
-    "path": "cloud-webapps/cloud-notes",
-    "deploy_name": "cloud-webapps/cloud-notes"
-  },
-  {
-    "path": "cloud-webapps/cloud-office",
-    "deploy_name": "cloud-webapps/cloud-office"
-  },
-  {
-    "path": "cloud-webapps/cloud-search",
-    "deploy_name": "cloud-webapps/cloud-search"
-  },
-  {
-    "path": "cloud-webapps/cloud-store",
-    "deploy_name": "cloud-webapps/cloud-store"
-  },
-  {
-    "path": "cloud-webapps/cloud-superapp",
-    "deploy_name": "cloud-webapps/cloud-superapp"
-  },
-  {
-    "path": "cloud-webapps/cloud-tasks",
-    "deploy_name": "cloud-webapps/cloud-tasks"
-  },
-  {
-    "path": "cloud-webapps/cloud-terminal",
-    "deploy_name": "cloud-webapps/cloud-terminal"
-  },
-  {
-    "path": "cloud-webapps/cloud-tools-small-llms",
-    "deploy_name": "cloud-webapps/cloud-tools-small-llms"
-  },
-  {
-    "path": "cloud-webapps/cloud-vault",
-    "deploy_name": "cloud-webapps/cloud-vault"
-  },
-  {
-    "path": "cloud-webapps/cloud-wallet",
-    "deploy_name": "cloud-webapps/cloud-wallet"
-  },
-  {
-    "path": "cloud-webapps/cloud-writer",
-    "deploy_name": "cloud-webapps/cloud-writer"
+    "path": "desktop/sites/cloudy-webdesktop",
+    "deploy_name": "cloud-desktop"
   },
   {
     "path": "c_Circus/others",

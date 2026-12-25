@@ -164,6 +164,30 @@ for (const a of apps) {
   if (a.kind === 'portal' || a.wasm) route(`${a.id}/portal/`, { kind: 'portal', app: a.id });
 }
 
+// #2439 sections drawn INSIDE one Android page (#2403/#2408 Health) keep a deep link each: nav-overlay.json section_links names the
+// page, the path segment per `details` group and the paths the page had before (`was`). A link renders that page (`of`), titled
+// with the section (`label`).
+for (const [of, { segments, was = [] }] of Object.entries(overlay.section_links).filter(([k]) => !k.startsWith('_'))) {
+  const base = routes.find((r) => r.path === of) ?? fail(`section_links: no route ${of}`);
+  const tab = base.page.at(-1);
+  const section = apps.find((a) => a.id === base.app).sections.find((s) => s.id === base.section);
+  const found = section.details?.filter((d) => d.tab === tab) ?? [];
+  if (!found.length) fail(`section_links: ${of} declares no details sections`);
+  for (const prefix of [of, ...was]) {
+    const link = (rest, label) => {
+      if (seen.has(prefix + rest)) return;
+      const page = `${prefix}${rest}`.split('/').filter(Boolean).slice(2);
+      route(prefix + rest, { kind: base.kind, app: base.app, section: base.section, page, depth: page.length, of, label });
+    };
+    link('', section.pages.find((p) => p.id === tab).label);
+    for (const d of found) {
+      const seg = segments[d.group] ?? fail(`section_links: ${of} has no segment for group ${d.group}`);
+      if (seg) link(seg, d.group);
+      link(`${seg}${d.id}/`, d.label);
+    }
+  }
+}
+
 // ── collision check: a service fallback page owns /cloud-webapps/<slug>/ (Pages serves it before the site) ──
 const services = JSON.parse(readFileSync(join(root, 'scripts/fallback-services.json'), 'utf8')).services.map((s) => s.slug);
 const extraSvc = existsSync(join(root, 'services')) ? readdirSync(join(root, 'services')) : [];

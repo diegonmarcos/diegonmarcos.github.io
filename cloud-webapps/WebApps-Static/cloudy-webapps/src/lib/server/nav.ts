@@ -25,7 +25,7 @@ type App = { id: string; name: string; label: string; icon: string | null; kind:
 
 export const SA = nav.superapp as unknown as { default_section: string; bottom_nav: string[]; sections: Section[]; top_orbs?: { right?: string }; dynamic_island_action?: string; external_apps: { id: string; install_package?: string; hub_package?: string }[]; [k: string]: unknown };
 export const APPS = nav.apps as unknown as App[];
-export const ROUTES = routesJson.routes as { path: string; kind: string; section?: string; app?: string; page?: string[] }[];
+export const ROUTES = routesJson.routes as { path: string; kind: string; section?: string; app?: string; page?: string[]; of?: string; label?: string }[];
 const TARGETS = targetsJson.targets as Record<string, string>;
 const PACKAGES: Record<string, string> = Object.fromEntries(APPS.filter((a) => a.package).map((a) => [a.package as string, a.id]));
 const sectionById = new Map(SA.sections.map((s) => [s.id, s]));
@@ -354,6 +354,10 @@ function pagePaths(prefix: string, pages: APage[] | undefined, out = new Map<str
   return out;
 }
 export function appView(base: string, path: string): AppView | null {
+  // #2439 a section deep link renders its page, titled with the section. The catch-all's rest param keeps the URL's trailing slash,
+  // so the prerender asks for `<route>//`: compare the normalised path.
+  const link = ROUTES.find((r) => r.path === path.replace(/\/+$/, '/'));
+  if (link?.of) { const v = appView(base, link.of); return v && { ...v, path: link.path, title: `${link.label} · ${v.title}` }; }
   const parts = path.split('/').filter(Boolean);
   const app = APPS.find((a) => a.id === parts[0]);
   if (!app) return null;

@@ -27,7 +27,7 @@ describe('embed layout', () => {
     }
   });
   it('Cloud > WebApps is the WHOLE Cloud > Apps page with the former Kotlin/Wasm pages row merged into the tiles (#2212), never narrowed (field parity against be29f1cab^)', () => {
-    const src = readFileSync(join(root, 'sites/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
+    const src = readFileSync(join(root, 'WebApps-Static/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
     expect(src).toContain("page.id === 'webapps') return { groups: webappsGroups(base) }");
     expect(src).toContain('${WASM_BASE}/${w}/');
     // #2212 the separate Kotlin/Wasm pages row is gone: its tiles live in their own groups with a wasm badge, every wasm page stays one tap away
@@ -51,14 +51,16 @@ describe('embed layout', () => {
     for (const g of base.groups) for (const t of g.tiles) {
       if (t in base.retired) { expect(Object.keys(base.retired[t]).length, `${t} retired reason`).toBeGreaterThan(0); continue; }
       if (g.title === 'Setup' && t in DROPPED_2209) { expect(declared.tiles.find((d) => d.id === DROPPED_2209[t])?.reason ?? '', `${t} declared drop`).toMatch(/#2209/); continue; }
-      const titles = NOW_GROUPS[g.title] ?? [g.title];
+      // #2369 owner order: Browser moved from Data to be the first tile of Primary (a declared move: it must be there)
+      const MOVED_2369: Record<string, string[]> = { 'Data > Browser': ['Primary'] };
+      const titles = MOVED_2369[`${g.title} > ${t}`] ?? NOW_GROUPS[g.title] ?? [g.title];
       expect(titles.flatMap((x) => now.get(x) ?? []), `${g.title} > ${t} (on the page at be29f1cab^)`).toContain(g.title === 'Setup' ? (NOW_LABEL[t] ?? t) : t);
     }
   });
   it('every published Kotlin/Wasm build has a tile in its own group (the merged former row, #2212): the tile set is the PUBLISHED builds (nav-overlay.json web_builds): Calc and C3 in, retired Cloud Account out, a real icon each', () => {
     const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };
     const slugs = new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id).concat(wb.published_extra));
-    expect(slugs.size).toBe(37);   // 16 nav.json wasm builds (Cloud Account left nav.json with its retirement) + Calc + C3 + SuperApp + KG Store + Canvas + SuperIntel + Keyboard + Shopping + Wiki + CG-Omniverse + BioMed + CAD (#2212) + the 9 default web builds with a tile (#2275)
+    expect(slugs.size).toBe(41);   // c3-morpheus, c3-watchdog, c3-watchtower and cloud-terminal-termux got a Cloud > Apps tile (#2275) + 16 nav.json wasm builds (Cloud Account left nav.json with its retirement) + Calc + C3 + SuperApp + KG Store + Canvas + SuperIntel + Keyboard + Shopping + Wiki + CG-Omniverse + BioMed + CAD (#2212) + the 9 default web builds with a tile (#2275)
     expect(slugs.has('cloud-account')).toBe(false);
     for (const id of ['cloud-calc', 'cloud-c3', 'cloud-superapp', 'cloud-camera', 'cloud-dialer', 'cloud-nav']) expect(slugs.has(id), id).toBe(true);
     // parity: every app that was listed in the former row (nav.json wasm apps) has a tile in the Cloud groups, which webappsGroups points at its wasm build
@@ -71,9 +73,9 @@ describe('embed layout', () => {
   it('#2212 P5 every published wasm build has a sha and a date, the tile carries them and the merge dropped no field', () => {
     const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };
     const slugs = [...new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id).concat(wb.published_extra))];
-    const builds = (JSON.parse(readFileSync(join(root, 'data/wasm-builds.json'), 'utf8')) as { builds: Record<string, { sha: string | null; date: string | null }> }).builds;
+    const builds = (JSON.parse(readFileSync(join(root, 'WebApps-Wasm/wasm-builds.json'), 'utf8')) as { builds: Record<string, { sha: string | null; date: string | null }> }).builds;
     for (const s of slugs) { expect(builds[s]?.sha, `${s} sha`).toMatch(/^[0-9a-f]{8}$/); expect(builds[s]?.date, `${s} date`).toBeTruthy(); }
-    const src = readFileSync(join(root, 'sites/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
+    const src = readFileSync(join(root, 'WebApps-Static/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
     // field parity: the wasm tile is the Cloud > Apps tile itself (every field spread), plus href/external/badge/build only
     expect(src).toContain("{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build:");
     const tiles = readFileSync(join(root, 'packages/cloudy-ui/src/shell/Tiles.svelte'), 'utf8');

@@ -640,6 +640,11 @@ jobs:
             "a_Companies/deepsc-x:deepsc-x"
             "cloud-webapps/sites/cloudy-webapps:cloud-webapps"
             "cloud-webapps/sites/cloudy-c3:cloudy-c3"
+            # #2371: cloudy-h-webapps-mob moved its sites to WebApps-Static/. Both layouts are listed so the deploy is right
+            # before and after the mirror takes the move; only one of each pair has a dist/.
+            "cloud-webapps/WebApps-Static/cloudy-webapps:cloud-webapps"
+            "cloud-webapps/WebApps-Static/cloudy-c3:cloudy-c3"
+            "cloud-webapps/WebApps-Static/cloud-search:cloud-search"
             "desktop/sites/cloudy-webdesktop:cloud-desktop"
             "c_Circus/others:others"
             "c-Stk_DsX/sailytics:sailytics"

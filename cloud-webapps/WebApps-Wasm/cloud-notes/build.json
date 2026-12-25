@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-notes.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "7f86ca05",
-  "date": "2026-12-25T08:11:23Z",
+  "sha": "f937e192",
+  "date": "2026-12-25T15:16:38Z",
   "page": "/cloud-web/apps/cloud-notes/"
 }

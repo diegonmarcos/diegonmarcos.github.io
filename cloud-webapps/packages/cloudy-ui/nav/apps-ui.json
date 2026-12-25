@@ -2905,6 +2905,9 @@
           "pers/dd": "id/due-diligence",
           "pers/health": "pers/trk-health",
           "pers/geo-timeline": "pers/trk-nav",
+          "pers/trackers-top": "pers/trk-nav",
+          "pers/trackers": "pers/tracked",
+          "pers/plan": "pers/home",
           "buro/ids": "id/ids",
           "buro/due-diligence": "id/due-diligence",
           "buro/dd-shareholder": "id/dd-shareholder",
@@ -3505,6 +3508,51 @@
     },
     "cloud-browser": {
       "browser": {
+        "default_tab_url": "https://search.diegonmarcos.com",
+        "favourites_bar": [
+          {
+            "title": "Cloud Search",
+            "url": "https://search.diegonmarcos.com"
+          },
+          {
+            "title": "Cloud WebApps",
+            "url": "https://diegonmarcos.github.io/cloud-webapps/"
+          },
+          {
+            "title": "Linktree",
+            "url": "https://linktree.diegonmarcos.com"
+          },
+          {
+            "title": "Search",
+            "glyph": "search",
+            "items": [
+              {
+                "title": "DuckDuckGo",
+                "url": "https://duckduckgo.com",
+                "icon": "https://duckduckgo.com/favicon.ico"
+              },
+              {
+                "title": "Qwant",
+                "url": "https://www.qwant.com"
+              },
+              {
+                "title": "Google",
+                "url": "https://www.google.com",
+                "icon": "https://www.google.com/favicon.ico"
+              }
+            ]
+          },
+          {
+            "title": "Weby",
+            "glyph": "grid",
+            "menu": "weby"
+          },
+          {
+            "title": "Cloudy",
+            "glyph": "cloud",
+            "menu": "cloudy"
+          }
+        ],
         "default_pinned_tabs": [
           "https://diegonmarcos.github.io/cloud-mobile",
           "https://diegonmarcos.github.io/linktree_icon-view",
@@ -3570,13 +3618,13 @@
             "label": "Homepage",
             "section": "browsing",
             "class": "config",
-            "doc": "What an empty New tab opens. Empty = nothing (the dialog just closes).",
+            "doc": "What an empty New tab opens. Empty = the app's default tab (default_tab_url).",
             "group": "general"
           },
           {
             "key": "restore_tabs_on_start",
             "type": "bool",
-            "default": false,
+            "default": true,
             "label": "Reopen last tab on launch",
             "section": "browsing",
             "class": "config",
@@ -4242,6 +4290,14 @@
               "id": "light_refresh",
               "section": "actions",
               "label": "Light refresh (cache)",
+              "requires": [
+                "page"
+              ]
+            },
+            {
+              "id": "favbar_add",
+              "section": "actions",
+              "label": "Add to favourites bar",
               "requires": [
                 "page"
               ]
@@ -5753,6 +5809,7 @@
           "repo": "diegonmarcos.github.io",
           "base": "https://diegonmarcos.github.io/",
           "repos_pages_url": "https://raw.githubusercontent.com/diegonmarcos/_front-html___/main/repos-pages.json",
+          "catalogue_url": "https://raw.githubusercontent.com/diegonmarcos/cloudy-u-android/main/ac_cloud-browser/data/pages-catalogue.json",
           "extra": [
             {
               "folder": "",
@@ -5809,10 +5866,19 @@
         },
         "webserver_base_role": "drive",
         "timeout_ms": 1500,
+        "fetch_timeout_ms": 15000,
         "private_scheme": "http://",
         "public_scheme": "https://",
         "texts": {
           "gh_empty": "No public GitHub Pages found yet.",
+          "src_loading": "loading",
+          "src_failed": "not reachable, showing the saved copy",
+          "src_catalogue": "Pages catalogue",
+          "src_pages": "Pages list",
+          "src_topology": "Site index",
+          "src_repos": "Repository scan",
+          "src_links": "App links",
+          "src_webapps": "WebApps page",
           "ws_empty": "The Cloud-Webserver declares no pages.",
           "up": "up",
           "down": "down",

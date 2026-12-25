@@ -50,5 +50,6 @@ jobs:
             exit 0
           fi
           git commit -m "auto: regenerate config data [skip ci]"
-          git pull --rebase origin main
+          # build.sh config also touches files outside the set committed above; autostash keeps them out of the way
+          git pull --rebase --autostash origin main
           git push

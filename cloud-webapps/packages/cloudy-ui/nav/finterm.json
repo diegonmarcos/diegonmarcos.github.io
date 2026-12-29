@@ -6,12 +6,30 @@
   },
   "tabs": [
     "cb",
-    "fi",
-    "eq",
-    "nw",
     "pm",
-    "hg"
+    "nw"
   ],
+  "rows": {
+    "into": "pm",
+    "rows": [
+      {
+        "section": "fi",
+        "label": "Fixed Income"
+      },
+      {
+        "section": "eq",
+        "label": "Equity"
+      },
+      {
+        "section": "hg",
+        "label": "Hedge"
+      },
+      {
+        "section": "pm",
+        "label": "Portfolios"
+      }
+    ]
+  },
   "stacks": {
     "cb": [
       {

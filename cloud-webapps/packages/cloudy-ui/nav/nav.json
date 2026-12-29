@@ -1418,7 +1418,7 @@
             "rows": [
               {
                 "label": "Bus",
-                "value": ""
+                "value": "Fleet MOTIS (open GTFS)"
               },
               {
                 "label": "Train",
@@ -11326,7 +11326,8 @@
                 "pers-profiles",
                 "social",
                 "astro",
-                "prakriti"
+                "prakriti",
+                "heritage"
               ]
             },
             {
@@ -11599,6 +11600,11 @@
             {
               "id": "prakriti",
               "label": "Prakriti",
+              "icon": "ic_world"
+            },
+            {
+              "id": "heritage",
+              "label": "Heritage",
               "icon": "ic_world"
             },
             {
@@ -11883,11 +11889,19 @@
               "file": "trackers-top/trk-health/plan/workout"
             },
             {
+              "id": "gym",
+              "label": "Gym",
+              "icon": "ic_gym",
+              "tab": "trk-health",
+              "group": "Performance",
+              "file": "trackers-top/trk-health/performance/gym"
+            },
+            {
               "id": "health-profile",
               "label": "Record",
               "icon": "ic_nav_health",
               "tab": "trk-health",
-              "group": "Record",
+              "group": "Performance",
               "file": "trackers-top/trk-health/health-profile"
             },
             {
@@ -13876,23 +13890,39 @@
           "id": "infra",
           "label": "Infra",
           "icon": "ic_p_sol_cloud",
-          "nav_mode": "horizontal_two_rows",
+          "nav_mode": "vertical_side_menu",
           "groups": [
             {
-              "id": "bare",
-              "label": "Infra Cloud",
-              "icon": "ic_p_sol_cloud",
+              "id": "prov_services",
+              "label": "Services",
+              "icon": "ic_robot",
               "pages": [
                 "providers",
-                "machines",
-                "serverless",
-                "node_python",
-                "storage"
+                "api_ai",
+                "api_scraper"
               ]
             },
             {
-              "id": "personal",
-              "label": "Infra Bare",
+              "id": "prov_domains",
+              "label": "Services Domains",
+              "icon": "ic_link_tile",
+              "pages": [
+                "domains",
+                "domains_public"
+              ]
+            },
+            {
+              "id": "prov_self",
+              "label": "Self-hosted",
+              "icon": "ic_p_sol_cloud",
+              "pages": [
+                "providers_self",
+                "api_endpoints"
+              ]
+            },
+            {
+              "id": "hosts_users",
+              "label": "Users Hosts",
               "icon": "ic_wg",
               "pages": [
                 "desktop",
@@ -13901,42 +13931,71 @@
               ]
             },
             {
-              "id": "apis",
-              "label": "Services API",
-              "icon": "ic_robot",
+              "id": "hosts_kernel",
+              "label": "Kernel Hosts",
+              "icon": "ic_p_c3_vms",
               "pages": [
-                "api_ai",
-                "api_scraper",
-                "api_endpoints"
+                "machines"
               ]
             },
             {
-              "id": "domains_row",
-              "label": "Services Domains",
-              "icon": "ic_link_tile",
+              "id": "hosts_container",
+              "label": "Container Hosts",
+              "icon": "ic_p_c3_vms",
               "pages": [
-                "domains",
-                "domains_public"
+                "serverless",
+                "node_python"
+              ]
+            },
+            {
+              "id": "st_shared",
+              "label": "Shared / Network",
+              "icon": "ic_p_c3_stack",
+              "pages": [
+                "storage",
+                "st_nas",
+                "st_drives"
+              ]
+            },
+            {
+              "id": "st_host",
+              "label": "Host Storage",
+              "icon": "ic_p_c3_stack",
+              "pages": [
+                "st_kernel",
+                "st_volumes",
+                "st_endpoints"
               ]
             }
           ],
           "parents": [
             {
-              "id": "infra_bare",
-              "label": "Bare",
-              "icon": "ic_p_c3_vms",
+              "id": "infra_providers",
+              "label": "Providers",
+              "icon": "ic_p_sol_cloud",
               "groups": [
-                "bare",
-                "personal"
+                "prov_services",
+                "prov_domains",
+                "prov_self"
               ]
             },
             {
-              "id": "infra_services",
-              "label": "Services",
-              "icon": "ic_robot",
+              "id": "infra_hosts",
+              "label": "Hosts",
+              "icon": "ic_p_c3_vms",
               "groups": [
-                "apis",
-                "domains_row"
+                "hosts_users",
+                "hosts_kernel",
+                "hosts_container"
+              ]
+            },
+            {
+              "id": "infra_storage",
+              "label": "Storage",
+              "icon": "ic_p_c3_stack",
+              "groups": [
+                "st_shared",
+                "st_host"
               ]
             },
             {
@@ -13953,23 +14012,33 @@
               "icon": "ic_p_sol_cloud"
             },
             {
-              "id": "machines",
-              "label": "VMs",
-              "icon": "ic_p_c3_vms"
+              "id": "api_ai",
+              "label": "AI",
+              "icon": "ic_robot"
             },
             {
-              "id": "serverless",
-              "label": "Containers-as-Service",
-              "icon": "ic_p_c3_vms"
+              "id": "api_scraper",
+              "label": "Scraper",
+              "icon": "ic_robot"
             },
             {
-              "id": "node_python",
-              "label": "Containers-Node-Python",
-              "icon": "ic_p_c3_vms"
+              "id": "domains",
+              "label": "Private",
+              "icon": "ic_link_tile"
             },
             {
-              "id": "storage",
-              "label": "Storage",
+              "id": "domains_public",
+              "label": "Public",
+              "icon": "ic_link_tile"
+            },
+            {
+              "id": "providers_self",
+              "label": "Cloud",
+              "icon": "ic_p_sol_cloud"
+            },
+            {
+              "id": "api_endpoints",
+              "label": "C3 API",
               "icon": "ic_p_c3_stack"
             },
             {
@@ -13988,29 +14057,49 @@
               "icon": "ic_wg"
             },
             {
-              "id": "api_ai",
-              "label": "AI",
-              "icon": "ic_robot"
+              "id": "machines",
+              "label": "VMs",
+              "icon": "ic_p_c3_vms"
             },
             {
-              "id": "api_scraper",
-              "label": "Scraper",
-              "icon": "ic_robot"
+              "id": "serverless",
+              "label": "Containers-as-Service",
+              "icon": "ic_p_c3_vms"
             },
             {
-              "id": "api_endpoints",
-              "label": "C3 API",
+              "id": "node_python",
+              "label": "Containers-Node-Python",
+              "icon": "ic_p_c3_vms"
+            },
+            {
+              "id": "storage",
+              "label": "Object Buckets",
               "icon": "ic_p_c3_stack"
             },
             {
-              "id": "domains",
-              "label": "Private",
-              "icon": "ic_link_tile"
+              "id": "st_nas",
+              "label": "NAS Shares",
+              "icon": "ic_p_c3_stack"
             },
             {
-              "id": "domains_public",
-              "label": "Public",
-              "icon": "ic_link_tile"
+              "id": "st_drives",
+              "label": "Cloud Drives",
+              "icon": "ic_p_c3_stack"
+            },
+            {
+              "id": "st_kernel",
+              "label": "Kernel Host Disks",
+              "icon": "ic_p_c3_vms"
+            },
+            {
+              "id": "st_volumes",
+              "label": "Container Volumes",
+              "icon": "ic_p_c3_stack"
+            },
+            {
+              "id": "st_endpoints",
+              "label": "Endpoint Internal",
+              "icon": "ic_wg"
             }
           ]
         },
@@ -14035,12 +14124,11 @@
               "label": "VPN",
               "icon": "ic_wg",
               "pages": [
-                "vpn_t0",
-                "vpn_t1",
-                "vpn_t2",
-                "vpn_t3",
+                "vpn_status",
+                "vpn_tunnels",
                 "vpn_peers",
-                "vpn_keys"
+                "vpn_keys",
+                "vpn_magicdns"
               ]
             },
             {
@@ -14153,24 +14241,46 @@
               ]
             },
             {
-              "id": "vpn_t0",
-              "label": "T0 Underlay",
-              "icon": "ic_wg"
+              "id": "vpn_status",
+              "label": "Status",
+              "icon": "ic_p_c3_health"
             },
             {
-              "id": "vpn_t1",
-              "label": "T1 Direct UDP",
-              "icon": "ic_wg"
-            },
-            {
-              "id": "vpn_t2",
-              "label": "T2 wstunnel",
-              "icon": "ic_wg"
-            },
-            {
-              "id": "vpn_t3",
-              "label": "T3 CF Zero Trust",
-              "icon": "ic_wg"
+              "id": "vpn_tunnels",
+              "label": "VPN Tunnels",
+              "icon": "ic_wg",
+              "pages": [
+                {
+                  "id": "vpn_summary",
+                  "label": "Summary",
+                  "icon": "ic_wg"
+                },
+                {
+                  "id": "vpn_t0",
+                  "label": "T0 Underlay",
+                  "icon": "ic_wg"
+                },
+                {
+                  "id": "vpn_t1",
+                  "label": "T1 Direct UDP",
+                  "icon": "ic_wg"
+                },
+                {
+                  "id": "vpn_t2",
+                  "label": "T2 wstunnel",
+                  "icon": "ic_wg"
+                },
+                {
+                  "id": "vpn_t3",
+                  "label": "T3 CF Zero Trust",
+                  "icon": "ic_wg"
+                },
+                {
+                  "id": "vpn_t4",
+                  "label": "T4 Break-Glass",
+                  "icon": "security"
+                }
+              ]
             },
             {
               "id": "vpn_peers",
@@ -14181,6 +14291,11 @@
               "id": "vpn_keys",
               "label": "Keys",
               "icon": "security"
+            },
+            {
+              "id": "vpn_magicdns",
+              "label": "Magic DNS",
+              "icon": "ic_link_tile"
             },
             {
               "id": "rt_public",
@@ -18864,7 +18979,10 @@
               "icon": "ic_p_c3_reports",
               "pages": [
                 "stores_deployments",
-                "stores_drift"
+                "stores_drift",
+                "stores_wasm",
+                "stores_js",
+                "stores_deploy_actions"
               ]
             }
           ],
@@ -19001,7 +19119,7 @@
             },
             {
               "id": "stores_deployments",
-              "label": "Declared",
+              "label": "Cont-Declared",
               "icon": "ic_p_c3_stack",
               "datasets": [
                 "host_drift",
@@ -19011,10 +19129,34 @@
             },
             {
               "id": "stores_drift",
-              "label": "Deployed",
+              "label": "Cont-Deployed",
               "icon": "ic_p_c3_stack",
               "datasets": [
                 "drift_rows"
+              ]
+            },
+            {
+              "id": "stores_wasm",
+              "label": "Webapps-Wasm",
+              "icon": "ic_p_c3_stack",
+              "datasets": [
+                "wasm"
+              ]
+            },
+            {
+              "id": "stores_js",
+              "label": "Webapps-JS",
+              "icon": "ic_code",
+              "datasets": [
+                "js"
+              ]
+            },
+            {
+              "id": "stores_deploy_actions",
+              "label": "Actions",
+              "icon": "ic_p_c3_workflows",
+              "datasets": [
+                "deploy_actions"
               ]
             }
           ]
@@ -20072,6 +20214,12 @@
               "id": "build",
               "label": "Build",
               "icon": "ic_code"
+            },
+            {
+              "id": "source",
+              "label": "Source",
+              "icon": "ic_code",
+              "app_only": true
             },
             {
               "id": "plugins",
@@ -22724,11 +22872,9 @@
       "default_section": "cb",
       "bottom_nav": [
         "cb",
-        "fi",
-        "eq",
-        "nw",
         "pm",
-        "hg",
+        "nw",
+        "start",
         "markz"
       ],
       "top_bar": null,
@@ -22946,7 +23092,7 @@
         },
         {
           "id": "nw",
-          "label": "NW",
+          "label": "News",
           "icon": "rss_feed",
           "nav_mode": "horizontal_one_row",
           "pages": [
@@ -23090,7 +23236,7 @@
         },
         {
           "id": "markz",
-          "label": "MARKZ",
+          "label": "MK",
           "icon": "wallet",
           "nav_mode": "horizontal_one_row",
           "pages": [
@@ -23148,6 +23294,19 @@
               "id": "markz-index",
               "label": "Index",
               "icon": "bar_chart"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "label": "Home",
+          "icon": "home",
+          "nav_mode": "horizontal_one_row",
+          "pages": [
+            {
+              "id": "start-home",
+              "label": "Home",
+              "icon": "home"
             }
           ]
         },

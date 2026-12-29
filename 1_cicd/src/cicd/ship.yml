@@ -527,6 +527,17 @@ jobs:
           bash build.sh build
           cd ../..
           echo "✅ Warehouse build complete"
+      - name: 🔨 Build TerrariumSai
+        id: build-terrariumsai
+        if:
+          contains(steps.changed-files.outputs.all_changed_files, 'a_Companies/terrariumsai/src/')
+
+        run: |
+          echo "🔨 Building TerrariumSai..."
+          cd a_Companies/terrariumsai
+          bash build.sh build
+          cd ../..
+          echo "✅ TerrariumSai build complete"
       - name: 🔨 Build MySocials
         id: build-mysocials
         if:
@@ -635,6 +646,7 @@ jobs:
             "c_Suite/music:music"
             "b_MyData/mymaps-mytrips:mymaps-mytrips"
             "a_Companies/Warehouse:Warehouse"
+            "a_Companies/terrariumsai:terrariumsai"
             "a_Companies/mqpm:mqpm"
             "a_Companies/blmbrg:blmbrg"
             "a_Companies/deepsc-x:deepsc-x"

@@ -7,9 +7,11 @@ set -euo pipefail
 tmp="${RUNNER_TEMP:-/tmp}"
 
 # Mirrored-layout repos: the repo carries the original top-level paths and a SPLIT-PATHS.txt.
+# *.data.json values files are never overlaid: this site is public and serves none (9_others/test/test_profiles_privacy.sh); an app that
+# needs a published one reads it from its source repo.
 for r in Projects-endeavours cloud-me-pub-shared cloud-me-pub-profiles-prf-prs cloud-me-pub-profiles-_lnktree CG-galaxy CG-circus Projects-labtools cloudy-h-webapps-desk; do
   git clone --depth 1 "https://github.com/diegonmarcos/$r.git" "$tmp/$r"
-  rsync -a --exclude='.git' --exclude='README.md' --exclude='SPLIT-PATHS.txt' --exclude='/.gitmodules' --exclude='/0_deployer' --exclude='/1_cicd' --exclude='/.github' --exclude='/a_Companies/leafy' --exclude='/a_Companies/nexus' --exclude='/a_Companies/stark' "$tmp/$r/" ./
+  rsync -a --exclude='.git' --exclude='README.md' --exclude='SPLIT-PATHS.txt' --exclude='/.gitmodules' --exclude='/0_deployer' --exclude='/1_cicd' --exclude='/.github' --exclude='/a_Companies/leafy' --exclude='/a_Companies/nexus' --exclude='/a_Companies/stark' --exclude='*.data.json' "$tmp/$r/" ./
   sed 's#^#/#' "$tmp/$r/SPLIT-PATHS.txt" >> .git/info/exclude
 done
 

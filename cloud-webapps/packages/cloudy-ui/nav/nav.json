@@ -1809,7 +1809,7 @@
               },
               {
                 "id": "inbox",
-                "label": "Cloud Chat",
+                "label": "Cloud Inbox",
                 "icon": "ic_p_chat_inbox",
                 "target": "extapp:cloud-inbox"
               },
@@ -2479,15 +2479,11 @@
                 "target": "extapp:hardtech-cad"
               },
               {
-                "id": "lnktree-sep-2",
-                "label": "|",
-                "separator": true
-              },
-              {
-                "id": "circusverse",
-                "label": "Circusverse",
+                "id": "zirkusverse",
+                "label": "Zirkusverse",
+                "project": "pj-cg-zirkusverse",
                 "icon": "ic_p_sol_cloud",
-                "coming_soon": true
+                "target": "extapp:cg-zirkusverse"
               }
             ]
           }
@@ -8986,6 +8982,12 @@
         "install_package": "com.diegonmarcos.clouddrive"
       },
       {
+        "id": "cg-zirkusverse",
+        "folder": "proj_omniverse",
+        "hub_package": "com.diegonmarcos.zirkusverse",
+        "install_package": "com.diegonmarcos.zirkusverse"
+      },
+      {
         "id": "cg-omniverse",
         "folder": "proj_omniverse",
         "hub_package": "com.diegonmarcos.cgomniverse",
@@ -10217,8 +10219,8 @@
       "id": "cloud-inbox",
       "dir": "ac_cloud-inbox",
       "package": "com.diegonmarcos.cloudinbox",
-      "name": "Cloud Chat",
-      "label": "Cloud Chat",
+      "name": "Cloud Inbox",
+      "label": "Cloud Inbox",
       "icon": "ic_p_chat_inbox",
       "group": "Communication",
       "category": "android",
@@ -10229,7 +10231,6 @@
       "bottom_nav": [
         "messages",
         "workspaces",
-        "home",
         "accounts",
         "spaces"
       ],
@@ -22928,6 +22929,25 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cg-zirkusverse",
+      "dir": "ad_CG-Zirkusverse",
+      "package": "com.diegonmarcos.zirkusverse",
+      "name": "CG-Zirkusverse",
+      "label": "Zirkusverse",
+      "icon": "ic_p_sol_cloud",
+      "group": "Projects",
+      "category": "android",
+      "description": "The Zirkusverse (registry 2.2 Zirkus) as an APK, in Rust and static web only: a Tauri 2 app whose webview shows the fleet first row and bottom bar over five mobile pages (Music Prod, Video Prod, Home, Game Prod, Web Games), built from the registry and the CG-circus repo pinned at one commit. The same pages are the web build.",
+      "kind": "card",
+      "wasm": null,
+      "default_section": null,
+      "bottom_nav": [],
+      "top_bar": null,
+      "nav_ui": null,
+      "configs_ui": [],
+      "sections": []
     },
     {
       "id": "cg-omniverse",

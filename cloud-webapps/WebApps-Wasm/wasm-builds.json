@@ -6,16 +6,16 @@
       "date": "2026-12-30T20:35:52Z"
     },
     "cg-zirkusverse": {
-      "sha": "5e1d778f",
-      "date": "2026-12-30T16:33:39Z"
+      "sha": "303900c5",
+      "date": "2026-12-30T21:49:09Z"
     },
     "cloud-browser": {
       "sha": "122ab0c3",
       "date": "2026-12-30T20:27:56Z"
     },
     "cloud-c3": {
-      "sha": "d62e9238",
-      "date": "2026-12-30T19:21:58Z"
+      "sha": "442c88a7",
+      "date": "2026-12-30T21:39:01Z"
     },
     "cloud-c3-webserver": {
       "sha": "d1c41f36",
@@ -37,6 +37,10 @@
       "sha": "846fea7a",
       "date": "2026-12-30T21:03:12Z"
     },
+    "cloud-drive": {
+      "sha": "fb161c08",
+      "date": "2026-12-30T21:24:19Z"
+    },
     "cloud-inbox": {
       "sha": "9c958665",
       "date": "2026-12-30T20:13:40Z"
@@ -54,12 +58,16 @@
       "date": "2026-12-30T21:05:03Z"
     },
     "cloud-media-center": {
-      "sha": "f5bae4dc",
-      "date": "2026-12-30T19:09:05Z"
+      "sha": "3fea9c0f",
+      "date": "2026-12-30T21:47:44Z"
     },
     "cloud-myterminal": {
       "sha": "757c2e55",
       "date": "2026-12-30T21:05:14Z"
+    },
+    "cloud-news": {
+      "sha": "666eac4c",
+      "date": "2026-12-30T21:39:51Z"
     },
     "cloud-shopping": {
       "sha": "a45a3d26",

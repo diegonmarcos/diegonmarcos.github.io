@@ -5,6 +5,7 @@
 # through the Cloud Me app bridge after sign-in.
 #
 # Red when, anywhere in the tree: a *.data.json / *.data.json.js values file or a profiles-data folder appears;
+# (only the family tree, b_MyData/myheritage/[dist/]heritage.data.json, is published: public by owner order);
 # under b_Profiles/mySocials: a health/dd/medical/kyc file named data|values|record|dossier, a profile schema
 # (src/data/profile-*.json, dist data-profile-*.json.js) carrying a value/values/status/expires key, or a
 # health.html / dd.html that inlines values. It plants each violation in a scratch copy first and requires RED,
@@ -30,7 +31,8 @@ for d, dirs, names in os.walk(root):
     rel_d = os.path.relpath(d, root)
     for n in names:
         rel = os.path.normpath(os.path.join(rel_d, n))
-        if n.endswith(".data.json") or n.endswith(".data.json.js"): bad.append(f"values file in the public site: {rel}")
+        public = rel in ("b_MyData/myheritage/heritage.data.json", "b_MyData/myheritage/dist/heritage.data.json")
+        if not public and (n.endswith(".data.json") or n.endswith(".data.json.js")): bad.append(f"values file in the public site: {rel}")
         if "profiles-data" in rel.split(os.sep): bad.append(f"private profiles-data folder in the public site: {rel}")
         if rel.startswith("b_Profiles" + os.sep + "mySocials" + os.sep):
             if NAME.search(n): bad.append(f"health/dd values-like file: {rel}")
@@ -58,6 +60,7 @@ plant() { # name, shell snippet run in a scratch copy of the mySocials tree
 if [ -d "$REPO_ROOT/b_Profiles/mySocials" ]; then
   plant "a health values file" 'echo "{}" > b_Profiles/mySocials/src/data/health.data.json'
   plant "a dd values file in the tree" 'echo "{}" > dd.data.json'
+  plant "a heritage file anywhere else" 'echo "{}" > heritage.data.json'
   plant "a wrapped values file" 'echo "x" > b_Profiles/mySocials/dist/data-health.data.json.js'
   plant "a value inside a schema" 'sed -i "0,/\"label\"/s//\"value\": \"x\", \"label\"/" b_Profiles/mySocials/src/data/profile-health.json'
   plant "a status inside the built schema" 'sed -i "0,/\"label\"/s//\"status\": \"verified\", \"label\"/" b_Profiles/mySocials/dist/data-profile-dd.json.js'

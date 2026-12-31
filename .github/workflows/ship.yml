@@ -640,6 +640,7 @@ jobs:
             "c_Suite/json-vision:json-vision"
             "c_Suite/mymail:mymail"
             "b_MyData/myphotos:myphotos"
+            "b_MyData/myheritage:myheritage"
             "b_MyData/myTrackers:myTrackers"
             "c_Suite/suite:suite"
             "c_Suite/tldraw:tldraw"

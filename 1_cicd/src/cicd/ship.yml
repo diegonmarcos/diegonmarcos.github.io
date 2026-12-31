@@ -783,6 +783,11 @@ jobs:
       - name: 🔀 Redirect stubs for renamed URLs
         run: |
           node cloud-webapps/scripts/gen-redirects.mjs _site
+          # The profile sites deploy in camel case (what the app links) and Pages paths are case-sensitive: the lowercase spelling redirects.
+          for n in myAstro mySocials; do
+            mkdir -p "_site/${n,,}"
+            printf '<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=/%s/"><script>location.replace("/%s/"+location.search+location.hash)</script><a href="/%s/">/%s/</a>\n' "$n" "$n" "$n" "$n" > "_site/${n,,}/index.html"
+          done
           cp 404.html _site/404.html
       - name: ⬆️ Upload Site Artifact
         uses: actions/upload-pages-artifact@v3

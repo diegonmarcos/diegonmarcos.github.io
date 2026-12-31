@@ -538,6 +538,50 @@ jobs:
           bash build.sh build
           cd ../..
           echo "✅ TerrariumSai build complete"
+      - name: 🔨 Build KOMbuchaSpirits
+        id: build-kombuchaspirits
+        if:
+          contains(steps.changed-files.outputs.all_changed_files, 'a_Companies/kombuchaspirits/src/')
+
+        run: |
+          echo "🔨 Building KOMbuchaSpirits..."
+          cd a_Companies/kombuchaspirits
+          bash build.sh build
+          cd ../..
+          echo "✅ KOMbuchaSpirits build complete"
+      - name: 🔨 Build WellnessRetreats
+        id: build-wellness-retreats
+        if:
+          contains(steps.changed-files.outputs.all_changed_files, 'a_Companies/wellness-retreats/src/')
+
+        run: |
+          echo "🔨 Building WellnessRetreats..."
+          cd a_Companies/wellness-retreats
+          bash build.sh build
+          cd ../..
+          echo "✅ WellnessRetreats build complete"
+      - name: 🔨 Build CreativeLabSauna
+        id: build-creativelab-sauna
+        if:
+          contains(steps.changed-files.outputs.all_changed_files, 'a_Companies/creativelab-sauna/src/')
+
+        run: |
+          echo "🔨 Building CreativeLabSauna..."
+          cd a_Companies/creativelab-sauna
+          bash build.sh build
+          cd ../..
+          echo "✅ CreativeLabSauna build complete"
+      - name: 🔨 Build EducationSustainability
+        id: build-education-sustainability
+        if:
+          contains(steps.changed-files.outputs.all_changed_files, 'a_Companies/education-sustainability/src/')
+
+        run: |
+          echo "🔨 Building EducationSustainability..."
+          cd a_Companies/education-sustainability
+          bash build.sh build
+          cd ../..
+          echo "✅ EducationSustainability build complete"
       - name: 🔨 Build MySocials
         id: build-mysocials
         if:
@@ -648,6 +692,10 @@ jobs:
             "b_MyData/mymaps-mytrips:mymaps-mytrips"
             "a_Companies/Warehouse:Warehouse"
             "a_Companies/terrariumsai:terrariumsai"
+            "a_Companies/kombuchaspirits:kombuchaspirits"
+            "a_Companies/wellness-retreats:wellness-retreats"
+            "a_Companies/creativelab-sauna:creativelab-sauna"
+            "a_Companies/education-sustainability:education-sustainability"
             "a_Companies/mqpm:mqpm"
             "a_Companies/blmbrg:blmbrg"
             "a_Companies/deepsc-x:deepsc-x"

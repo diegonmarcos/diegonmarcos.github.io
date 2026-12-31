@@ -25,3 +25,10 @@ for pair in cloud-me-pub-profiles-leaf.y:a_Companies/leafy cloud-me-pub-profiles
   ln -sfn ../../.github/workflows/ship.yml "$d/ship.yml"
   echo "/$d" >> .git/info/exclude
 done
+
+# A project that is a folder of a public repo (#2511, Sailytics moved there in #1218): overlaid, with its committed dist/, at the path it had before the move.
+r=HardTech-Stack-CAD-Simulators; d=c-Stk_DsX/sailytics
+git clone --depth 1 "https://github.com/diegonmarcos/$r.git" "$tmp/$r"
+mkdir -p "$d"
+rsync -a --exclude='/build.sh' --exclude='/ship.yml' --exclude='*.data.json' "$tmp/$r/Simulators/sailytics/" "$d/"
+echo "/$d" >> .git/info/exclude

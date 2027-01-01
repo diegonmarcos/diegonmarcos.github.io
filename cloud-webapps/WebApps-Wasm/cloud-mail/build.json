@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-mail.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "5164d2f3",
-  "date": "2027-01-01T12:56:22Z",
+  "sha": "6dbe8d32",
+  "date": "2027-01-01T18:51:48Z",
   "page": "/cloud-web/apps/cloud-mail/"
 }

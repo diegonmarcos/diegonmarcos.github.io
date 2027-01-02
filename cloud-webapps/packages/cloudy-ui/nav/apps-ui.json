@@ -2311,6 +2311,11 @@
         "nav_ui"
       ]
     },
+    "cloud-socials": {
+      "configs_ui": [
+        "nav_ui"
+      ]
+    },
     "cloud-inbox": {
       "configs_ui": [
         "nav_ui"
@@ -2621,8 +2626,8 @@
           ],
           [
             "id",
-            "secrets",
-            "money"
+            "pay",
+            "secrets"
           ],
           [
             "text",
@@ -2687,7 +2692,8 @@
           "health": "pers",
           "experiences": "prof",
           "socials": "lnktree",
-          "proj": "lnktree"
+          "proj": "lnktree",
+          "money": "pay"
         },
         "pages": {
           "lnktree/lt-professional": "prof/prof-linkedin",
@@ -2732,6 +2738,20 @@
           "experiences/achieves": "pers/geo",
           "pers/pers-instagram": "pers/ig0",
           "pers/pers-social": "pers/face0",
+          "pers/pers-profiles": "pers/personal",
+          "pers/pers-profiles/personal": "pers/personal",
+          "pers/pers-profiles/story": "pers/story",
+          "pers/pers-profiles/ig0": "pers/ig0",
+          "pers/pers-profiles/ig1": "pers/ig1",
+          "pers/pers-profiles/ig2": "pers/ig2",
+          "pers/pers-profiles/face0": "pers/face0",
+          "pers/pers-profiles/pinterest": "pers/pinterest",
+          "pers/pers-profiles/youtube": "pers/youtube",
+          "pers/pers-profiles/tidal": "pers/tidal",
+          "pers/pers-profiles/linkedin": "pers/linkedin",
+          "pers/pers-profiles/orkut": "pers/orkut",
+          "pers/pers-profiles/icq": "pers/icq",
+          "pers/pers-profiles/dms": "pers/dms",
           "pers/achieves": "pers/geo",
           "experiences/geo": "pers/geo",
           "experiences/endurance": "pers/endurance",
@@ -2792,9 +2812,17 @@
           "buro/dd-shareholder": "id/dd-shareholder",
           "buro/personal-dd": "id/personal-dd",
           "buro/autocomplete": "id/autocomplete",
-          "buro/wallet": "id/wallet",
-          "buro/account": "id/account",
-          "buro/paycards": "money/paycards",
+          "buro/wallet": "id/id-scroll",
+          "buro/account": "id/ids",
+          "id/wallet": "id/id-scroll",
+          "id/id-events": "id/id-tickets",
+          "id/acct-ids": "id/ids",
+          "id/account": "id/ids",
+          "id/vault-repo": "cfg-infra/vault-repo",
+          "buro/paycards": "pay/paycards",
+          "money/paycards": "pay/paycards",
+          "id/acct-cards": "pay/paycards",
+          "pay/acct-cards": "pay/paycards",
           "buro/logins": "secrets/logins",
           "buro/totp": "secrets/totp",
           "buro/passkeys": "secrets/passkeys",
@@ -2839,14 +2867,14 @@
       },
       "account_parity": {
         "vault/ids": {
-          "me": "id/acct-ids",
-          "mode": "native",
+          "me": "id/ids",
+          "mode": "native_merged",
           "ui_section": "personal",
           "ui_page": "ids"
         },
         "vault/cards": {
-          "me": "id/acct-cards",
-          "mode": "native",
+          "me": "pay/paycards",
+          "mode": "native_merged",
           "ui_section": "personal",
           "ui_page": "cards"
         },
@@ -3199,12 +3227,12 @@
                 "folder": "ID"
               },
               {
-                "section": "secrets",
-                "folder": "Shared"
+                "section": "pay",
+                "folder": "Pay|Money"
               },
               {
-                "section": "money",
-                "folder": "Money"
+                "section": "secrets",
+                "folder": "Secrets|Shared"
               }
             ]
           },
@@ -3309,8 +3337,8 @@
           "buro",
           "llc",
           "id",
+          "pay",
           "secrets",
-          "money",
           "declarative",
           "profile",
           "configs"

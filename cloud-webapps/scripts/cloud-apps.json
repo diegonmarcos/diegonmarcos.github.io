@@ -303,8 +303,8 @@
         {
           "id": "social",
           "label": "Social",
-          "icon": "ic_sparkles",
-          "target": "https://diegonmarcos.github.io/mySocials/"
+          "icon": "ic_socials",
+          "target": "extapp:cloud-socials"
         },
         {
           "id": "games",

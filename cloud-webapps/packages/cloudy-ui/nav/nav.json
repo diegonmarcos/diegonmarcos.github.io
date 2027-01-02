@@ -2051,8 +2051,8 @@
               {
                 "id": "social",
                 "label": "Social",
-                "icon": "ic_sparkles",
-                "target": "https://diegonmarcos.github.io/mySocials/"
+                "icon": "ic_socials",
+                "target": "extapp:cloud-socials"
               },
               {
                 "id": "games",
@@ -3860,7 +3860,7 @@
               {
                 "label": "Social",
                 "icon_obj": "ic_qm_obj_megaphone",
-                "icon_res": "ic_sparkles",
+                "icon_res": "ic_socials",
                 "opens_folder": "media_social",
                 "packages": []
               },
@@ -8658,6 +8658,12 @@
         "install_package": "com.diegonmarcos.cloudagenda"
       },
       {
+        "id": "cloud-socials",
+        "folder": "prod_chat",
+        "hub_package": "com.diegonmarcos.cloudsocials",
+        "install_package": "com.diegonmarcos.cloudsocials"
+      },
+      {
         "id": "cloud-inbox",
         "folder": "prod_chat",
         "hub_package": "com.diegonmarcos.cloudinbox",
@@ -10028,6 +10034,72 @@
       ]
     },
     {
+      "id": "cloud-socials",
+      "dir": "ac_cloud-socials",
+      "package": "com.diegonmarcos.cloudsocials",
+      "name": "Cloud Socials",
+      "label": "Social",
+      "icon": "ic_socials",
+      "group": "Services · Leisure",
+      "category": "android",
+      "description": "Cloud Socials (#2527): every social account in one app, grouped by tab (Media, Music, Books, Feed, Pro, Food, Others), a row of apps and a row of accounts under each, and each account's page embedded with its own sign-in store. Feed, Search, Player (Web, Self-hosted, Custom), Compose and Insights pages. The accounts are declared once in app/src/main/assets/socials/socials.json.",
+      "kind": "app",
+      "wasm": "cloud-socials",
+      "default_section": "media",
+      "bottom_nav": [
+        "media",
+        "music",
+        "books",
+        "feed",
+        "pro",
+        "food",
+        "others"
+      ],
+      "top_bar": null,
+      "nav_ui": null,
+      "configs_ui": [
+        "nav_ui"
+      ],
+      "sections": [
+        {
+          "id": "media",
+          "label": "Media",
+          "icon": "camera"
+        },
+        {
+          "id": "music",
+          "label": "Music",
+          "icon": "music_note"
+        },
+        {
+          "id": "books",
+          "label": "Books",
+          "icon": "menu_book"
+        },
+        {
+          "id": "feed",
+          "label": "Feed",
+          "icon": "rss_feed",
+          "center_emphasis": true
+        },
+        {
+          "id": "pro",
+          "label": "Pro",
+          "icon": "work"
+        },
+        {
+          "id": "food",
+          "label": "Food",
+          "icon": "restaurant"
+        },
+        {
+          "id": "others",
+          "label": "Others",
+          "icon": "more"
+        }
+      ]
+    },
+    {
       "id": "cloud-inbox",
       "dir": "ac_cloud-inbox",
       "package": "com.diegonmarcos.cloudinbox",
@@ -11061,23 +11133,8 @@
           "icon": "pay",
           "pages": [
             {
-              "id": "pay_all",
-              "label": "All",
-              "icon": ""
-            },
-            {
-              "id": "pay_revolut",
-              "label": "Revolut",
-              "icon": ""
-            },
-            {
-              "id": "pay_cash",
-              "label": "Cash",
-              "icon": ""
-            },
-            {
-              "id": "pay_crypto",
-              "label": "Crypto",
+              "id": "pay_cards",
+              "label": "Cards",
               "icon": ""
             }
           ]
@@ -11151,8 +11208,8 @@
         "buro",
         "llc",
         "id",
+        "pay",
         "secrets",
-        "money",
         "text",
         "media",
         "bin",
@@ -11198,10 +11255,38 @@
               "icon": "ic_p_identities",
               "pages": [
                 "personal-hub",
-                "pers-profiles",
-                "social",
-                "astro",
+                "pers-cards"
+              ]
+            },
+            {
+              "id": "socials",
+              "label": "Socials",
+              "icon": "ic_p_identities",
+              "pages": [
+                "personal",
+                "story",
+                "ig0",
+                "ig1",
+                "ig2",
+                "face0",
+                "pinterest",
+                "youtube",
+                "tidal",
+                "linkedin",
+                "orkut",
+                "icq",
+                "dms",
+                "social"
+              ]
+            },
+            {
+              "id": "scanners",
+              "label": "Scanners",
+              "icon": "ic_world",
+              "pages": [
+                "biomed",
                 "prakriti",
+                "astro",
                 "heritage"
               ]
             },
@@ -11385,76 +11470,74 @@
               "icon": "ic_p_identities"
             },
             {
-              "id": "pers-profiles",
-              "label": "Media",
-              "icon": "ic_p_identities",
-              "pages": [
-                {
-                  "id": "personal",
-                  "label": "Personal",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "story",
-                  "label": "Story",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "ig0",
-                  "label": "ig0",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "ig1",
-                  "label": "ig1",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "ig2",
-                  "label": "ig2",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "face0",
-                  "label": "face0",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "pinterest",
-                  "label": "Pinterest",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "youtube",
-                  "label": "YouTube",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "tidal",
-                  "label": "Tidal",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "linkedin",
-                  "label": "LinkedIn",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "orkut",
-                  "label": "Orkut",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "icq",
-                  "label": "ICQ",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "dms",
-                  "label": "DMs",
-                  "icon": "ic_p_identities"
-                }
-              ]
+              "id": "pers-cards",
+              "label": "Personal Cards",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "personal",
+              "label": "MySocials",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "story",
+              "label": "Story",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "ig0",
+              "label": "ig0",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "ig1",
+              "label": "ig1",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "ig2",
+              "label": "ig2",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "face0",
+              "label": "face0",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "pinterest",
+              "label": "Pinterest",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "youtube",
+              "label": "YouTube",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "tidal",
+              "label": "Tidal",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "linkedin",
+              "label": "LinkedIn",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "orkut",
+              "label": "Orkut",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "icq",
+              "label": "ICQ",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "dms",
+              "label": "DMs",
+              "icon": "ic_p_identities"
             },
             {
               "id": "social",
@@ -11462,13 +11545,18 @@
               "icon": "ic_p_identities"
             },
             {
-              "id": "astro",
-              "label": "Astro",
-              "icon": "ic_world"
+              "id": "biomed",
+              "label": "BioMed",
+              "icon": "ic_p_health_vitals"
             },
             {
               "id": "prakriti",
               "label": "Prakriti",
+              "icon": "ic_world"
+            },
+            {
+              "id": "astro",
+              "label": "Astro",
               "icon": "ic_world"
             },
             {
@@ -12565,11 +12653,22 @@
           "id": "id",
           "label": "ID",
           "icon": "badge",
+          "nav_mode": "horizontal_two_rows",
           "pages": [
+            {
+              "id": "id-scroll",
+              "label": "All",
+              "icon": "wallet"
+            },
             {
               "id": "ids",
               "label": "IDs",
               "icon": "ids"
+            },
+            {
+              "id": "id-vcards",
+              "label": "VCards",
+              "icon": "ic_p_identities"
             },
             {
               "id": "due-diligence",
@@ -12589,24 +12688,86 @@
               ]
             },
             {
-              "id": "autocomplete",
-              "label": "Autocomplete",
-              "icon": "edit_note"
+              "id": "id-tickets",
+              "label": "Tickets",
+              "icon": "event"
             },
             {
-              "id": "wallet",
-              "label": "Wallet",
+              "id": "id-bookings",
+              "label": "Bookings",
+              "icon": "home"
+            },
+            {
+              "id": "id-passes",
+              "label": "Passes",
               "icon": "wallet"
             },
             {
-              "id": "acct-ids",
-              "label": "Account IDs",
-              "icon": "badge"
+              "id": "id-cal",
+              "label": "Calendar",
+              "icon": "event"
             },
             {
-              "id": "acct-cards",
-              "label": "PayCards",
-              "icon": "payments"
+              "id": "id-self",
+              "label": "Self",
+              "icon": "person"
+            },
+            {
+              "id": "id-education",
+              "label": "Education",
+              "icon": "menu_book"
+            },
+            {
+              "id": "id-professional",
+              "label": "Professional",
+              "icon": "work"
+            },
+            {
+              "id": "id-health",
+              "label": "Health",
+              "icon": "monitor_heart"
+            },
+            {
+              "id": "id-emergency",
+              "label": "Emergency",
+              "icon": "notifications"
+            },
+            {
+              "id": "id-addresses",
+              "label": "Addresses",
+              "icon": "home"
+            },
+            {
+              "id": "autocomplete",
+              "label": "Autocomplete",
+              "icon": "edit_note",
+              "pages": [
+                {
+                  "id": "autocomplete-es",
+                  "label": "Spanish",
+                  "icon": "badge"
+                },
+                {
+                  "id": "autocomplete-br",
+                  "label": "Brazilian",
+                  "icon": "badge"
+                },
+                {
+                  "id": "autocomplete-professional",
+                  "label": "Professional",
+                  "icon": "work"
+                },
+                {
+                  "id": "autocomplete-personal",
+                  "label": "Personal",
+                  "icon": "person"
+                },
+                {
+                  "id": "autocomplete-vault",
+                  "label": "Vault",
+                  "icon": "lock"
+                }
+              ]
             },
             {
               "id": "acct-autocomplete",
@@ -12629,17 +12790,130 @@
                   "icon": "content_paste"
                 }
               ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "id-docs",
+              "label": "ID · Docs",
+              "icon": "badge",
+              "pages": [
+                "id-scroll",
+                "ids",
+                "id-vcards",
+                "due-diligence"
+              ]
             },
             {
-              "id": "account",
-              "label": "Account",
-              "icon": "account_circle",
-              "action": "extapp:cloud-account"
+              "id": "id-events",
+              "label": "ID · Events",
+              "icon": "event",
+              "pages": [
+                "id-tickets",
+                "id-bookings",
+                "id-passes",
+                "id-cal"
+              ]
             },
             {
-              "id": "vault-repo",
-              "label": "Repo",
-              "icon": "account_tree"
+              "id": "id-records",
+              "label": "ID · Records",
+              "icon": "description",
+              "pages": [
+                "id-self",
+                "id-education",
+                "id-professional",
+                "id-health",
+                "id-emergency",
+                "id-addresses"
+              ]
+            },
+            {
+              "id": "id-forms",
+              "label": "ID · Forms",
+              "icon": "edit_note",
+              "pages": [
+                "autocomplete",
+                "acct-autocomplete"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pay",
+          "label": "Pay",
+          "icon": "payments",
+          "nav_mode": "horizontal_two_rows",
+          "pages": [
+            {
+              "id": "pay-scroll",
+              "label": "All",
+              "icon": "wallet"
+            },
+            {
+              "id": "pay-revolut",
+              "label": "Revolut",
+              "icon": "account_balance"
+            },
+            {
+              "id": "pay-wise",
+              "label": "Wise",
+              "icon": "account_balance"
+            },
+            {
+              "id": "pay-santander",
+              "label": "Santander",
+              "icon": "account_balance"
+            },
+            {
+              "id": "paycards",
+              "label": "Pay Cards",
+              "icon": "payments"
+            },
+            {
+              "id": "pay-loyalty",
+              "label": "Loyalty",
+              "icon": "wallet"
+            },
+            {
+              "id": "pay-transfers",
+              "label": "Transfers",
+              "icon": "compare_arrows"
+            },
+            {
+              "id": "pay-banks",
+              "label": "Banks",
+              "icon": "account_balance"
+            },
+            {
+              "id": "pay-brokers",
+              "label": "Brokers",
+              "icon": "trending_up"
+            }
+          ],
+          "groups": [
+            {
+              "id": "pay-cards",
+              "label": "Pay · Cards",
+              "icon": "payments",
+              "pages": [
+                "pay-scroll",
+                "pay-revolut",
+                "pay-wise",
+                "pay-santander",
+                "paycards",
+                "pay-loyalty"
+              ]
+            },
+            {
+              "id": "pay-accounts",
+              "label": "Pay · Accounts",
+              "icon": "account_balance",
+              "pages": [
+                "pay-transfers",
+                "pay-banks",
+                "pay-brokers"
+              ]
             }
           ]
         },
@@ -12649,6 +12923,11 @@
           "label": "Secrets",
           "icon": "lock",
           "pages": [
+            {
+              "id": "sec-scroll",
+              "label": "Scroll",
+              "icon": "wallet"
+            },
             {
               "id": "logins",
               "label": "Logins",
@@ -12663,6 +12942,11 @@
               "id": "passkeys",
               "label": "Passkeys",
               "icon": "fingerprint"
+            },
+            {
+              "id": "sec-recovery",
+              "label": "Recovery codes",
+              "icon": "vpn_key"
             },
             {
               "id": "ssh",
@@ -12683,6 +12967,16 @@
               "id": "certs",
               "label": "Certificates",
               "icon": "security"
+            },
+            {
+              "id": "sec-gpg",
+              "label": "GPG",
+              "icon": "key"
+            },
+            {
+              "id": "sec-sops",
+              "label": "SOPS · age",
+              "icon": "lock"
             },
             {
               "id": "acct-providers",
@@ -12713,6 +13007,21 @@
               "id": "acct-import",
               "label": "Import",
               "icon": "file_upload"
+            },
+            {
+              "id": "sec-wifi",
+              "label": "Wi-Fi",
+              "icon": "router"
+            },
+            {
+              "id": "sec-pins",
+              "label": "Device PINs",
+              "icon": "smartphone"
+            },
+            {
+              "id": "sec-auth",
+              "label": "Auth",
+              "icon": "security"
             }
           ],
           "groups": [
@@ -12721,9 +13030,11 @@
               "label": "Secrets · Web",
               "icon": "lock",
               "pages": [
+                "sec-scroll",
                 "logins",
                 "totp",
-                "passkeys"
+                "passkeys",
+                "sec-recovery"
               ]
             },
             {
@@ -12734,7 +13045,9 @@
                 "ssh",
                 "apitokens",
                 "jwt",
-                "certs"
+                "certs",
+                "sec-gpg",
+                "sec-sops"
               ]
             },
             {
@@ -12749,18 +13062,16 @@
                 "acct-entries",
                 "acct-import"
               ]
-            }
-          ]
-        },
-        {
-          "id": "money",
-          "label": "Money",
-          "icon": "payments",
-          "pages": [
+            },
             {
-              "id": "paycards",
-              "label": "Pay Cards",
-              "icon": "payments"
+              "id": "sec-devices",
+              "label": "Secrets · Devices",
+              "icon": "devices",
+              "pages": [
+                "sec-wifi",
+                "sec-pins",
+                "sec-auth"
+              ]
             }
           ]
         },
@@ -13326,6 +13637,11 @@
             {
               "id": "configs-repo",
               "label": "Repo",
+              "icon": "account_tree"
+            },
+            {
+              "id": "vault-repo",
+              "label": "Vault Repo",
               "icon": "account_tree"
             }
           ]
@@ -21382,11 +21698,9 @@
       "default_section": "scrapers",
       "bottom_nav": [
         "scrapers",
-        "research",
         "cgc",
         "websearch",
-        "image",
-        "video",
+        "media",
         "models3d"
       ],
       "top_bar": null,
@@ -21447,51 +21761,6 @@
               "id": "fetch_all",
               "label": "Sites",
               "icon": "public"
-            }
-          ]
-        },
-        {
-          "id": "research",
-          "label": "Research",
-          "icon": "reports",
-          "background": "theme",
-          "pages": [
-            {
-              "id": "reports",
-              "label": "Reports",
-              "icon": "assessment"
-            },
-            {
-              "id": "models",
-              "label": "Models",
-              "icon": "memory"
-            },
-            {
-              "id": "agenthub",
-              "label": "Agents",
-              "icon": "smart_toy",
-              "pages": [
-                {
-                  "id": "agents",
-                  "label": "Agents",
-                  "icon": "smart_toy"
-                },
-                {
-                  "id": "runs",
-                  "label": "Runs",
-                  "icon": "schedule"
-                },
-                {
-                  "id": "templates",
-                  "label": "Templates",
-                  "icon": "description"
-                },
-                {
-                  "id": "settings",
-                  "label": "Settings",
-                  "icon": "settings"
-                }
-              ]
             }
           ]
         },
@@ -21565,28 +21834,30 @@
           "center_emphasis": true
         },
         {
-          "id": "image",
-          "label": "Image",
-          "icon": "palette",
+          "id": "media",
+          "label": "Media",
+          "icon": "video",
           "background": "theme",
           "pages": [
             {
               "id": "image",
               "label": "Image",
               "icon": "palette"
-            }
-          ]
-        },
-        {
-          "id": "video",
-          "label": "Videos",
-          "icon": "video",
-          "background": "theme",
-          "pages": [
+            },
             {
               "id": "video",
               "label": "Videos",
               "icon": "video"
+            },
+            {
+              "id": "movies",
+              "label": "Movies",
+              "icon": "play_circle"
+            },
+            {
+              "id": "books",
+              "label": "Books",
+              "icon": "menu_book"
             }
           ]
         },
@@ -21600,6 +21871,51 @@
               "id": "models3d",
               "label": "3D Models",
               "icon": "inventory_2"
+            }
+          ]
+        },
+        {
+          "id": "research",
+          "label": "Research",
+          "icon": "reports",
+          "background": "theme",
+          "pages": [
+            {
+              "id": "reports",
+              "label": "Reports",
+              "icon": "assessment"
+            },
+            {
+              "id": "models",
+              "label": "Models",
+              "icon": "memory"
+            },
+            {
+              "id": "agenthub",
+              "label": "Agents",
+              "icon": "smart_toy",
+              "pages": [
+                {
+                  "id": "agents",
+                  "label": "Agents",
+                  "icon": "smart_toy"
+                },
+                {
+                  "id": "runs",
+                  "label": "Runs",
+                  "icon": "schedule"
+                },
+                {
+                  "id": "templates",
+                  "label": "Templates",
+                  "icon": "description"
+                },
+                {
+                  "id": "settings",
+                  "label": "Settings",
+                  "icon": "settings"
+                }
+              ]
             }
           ]
         },
@@ -21633,24 +21949,6 @@
               "id": "code",
               "label": "Code",
               "icon": "code"
-            }
-          ]
-        },
-        {
-          "id": "media",
-          "label": "Media",
-          "icon": "video",
-          "background": "theme",
-          "pages": [
-            {
-              "id": "movies",
-              "label": "Movies",
-              "icon": "play_circle"
-            },
-            {
-              "id": "books",
-              "label": "Books",
-              "icon": "menu_book"
             }
           ]
         },
